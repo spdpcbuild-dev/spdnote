@@ -162,3 +162,14 @@ Właściciel zatwierdził konkretną makietę Atlantic: lewy panel wyłącznie n
 - Ręczne opróżnianie kosza z potwierdzeniem; automatyczna retencja konfigurowalna 7–90 dni, domyślnie wyłączona (30 dni). Automatyczne czyszczenie nie narusza notesów współdzielonych i PIN; respektuje ACL i własność.
 - Panel O SPDnote i ręczne sprawdzanie wydań, bez automatycznej instalacji. Wersja i licencja z aplikacji. Żadnych prywatnych danych środowiska w panelu.
 - Bilingual README, strona PL/EN generowana z repo na gałęzi beta, GPL-3.0-only i NOTICE. Publiczna strona dopiero po świadomej decyzji właściciela, audycie historii repo i obrazu. Beta bez promocji latest.
+
+## 29.12.2026 — plan korekty menu i paska aplikacji (uzgodniono 28.12.2026 wieczorem)
+
+Właściciel odłożył całościową korektę menu do kolejnego dnia. Na dziś **pauza, wyłącznie dokumentacja; bez zmian kodu, przebudowy obrazu, nowego wydania ani zmian beta/main**. Poprawiony blok aktualizacji z 23:22 pozostaje właściwy dla opublikowanego 0.9.5-beta.
+
+Uzgodnione wymagania na następne prace:
+- Menu awatara: widoczna ikona informacji przy „O SPDnote” / „About SPDnote”, w tej samej stylistyce i rozmiarze co pozostałe pozycje. Audyt: HTML deklaruje `data-lucide="info"`, lecz lokalny zestaw ikon nie zawiera definicji `info`; dodać ją i zweryfikować rzeczywiste SVG, także jeśli odnośnik pozostaje w panelu ustawień.
+- Język i motyw mają być dwiema niezależnymi kontrolkami na górnym pasku, dokładnie **Szukaj → Język → Motyw → panel użytkownika** (EN: Search → Language → Theme → User). Usunąć powtórzenie tych dwóch opcji z ogólnego okna ustawień; zachować istniejące preferencje konta, lokalizację PL/EN i motyw jasny/ciemny. Opcje ewentualnego selektora uporządkować alfabetycznie według etykiet lokalizowanych; nie zamieniać tego w arbitralne sortowanie destrukcyjnych akcji.
+- Rzeczywista dostępność na desktopie i telefonie, czytelne ikony, podpisy/aria-label w obu językach, brak poziomego przepełnienia i duplikatów. Nie naruszać zatwierdzonego układu edytora, stopki, bezpieczeństwa, kosza, PIN ani pozostałych funkcji.
+- Właściciel zapowiedział dalszą korektę całego menu: zaczekać na szczegółowe wymagania/akceptację nowego układu, bez samowolnej reorganizacji pozostałych pozycji. Po wznowieniu przygotować jeden spójny blok i pełne testy API/Chromium desktop+mobile, potwierdzić trwałość preferencji po ponownym logowaniu/odświeżeniu.
+- Jeśli kolejna zmiana aplikacji będzie publikowana, użyć nowego, odrębnego prerelease (proponowane `0.9.5-beta.1`, do potwierdzenia po wznowieniu); nie przebudowywać ani nie przesuwać istniejącego tagu `v0.9.5-beta`. Spójna wersja aplikacji/footera, audyt i zweryfikowany digest przed publikacją. Bez latest/main bez zgody właściciela.

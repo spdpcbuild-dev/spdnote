@@ -101,3 +101,6 @@ Właściciel zgłosił poprawny preflight i build dokładnego kodu `archiwalny c
 
 ### Weryfikacja poprawki helpera
 Kod helpera `archiwalny commit` — lokalne syntetyczne guardy **4/4 PASS**; archiwalny zapis (repozytorium prywatne) **success wszystkich czterech zadań** (checks, pięć prób Chromium, start AMD64/ARM64). Blok przypięty oddzielnie do zatwierdzonego kodu aplikacji i SHA helpera przekazano właścicielowi 28.12.2026, 23:22 CET, po checks, przed zakończeniem niezależnych pozostałych zadań. Pełny wynik uzupełniono po zakończeniu CI. Zapisany w bloki.md. Nie zmieniono tagu prerelease, obrazu ani jego audytowanego digestu; nie odnotowano jeszcze potwierdzenia aktualizacji na hoście.
+
+## 28.12.2026, 23:24 CET — menu: dalsze prace wstrzymane do jutra
+Właściciel zauważył brak ikony przy O SPDnote, chce języka i motywu jako niezależnych kontrolek pomiędzy wyszukiwaniem i panelem użytkownika (Szukaj → Język → Motyw → użytkownik), a całą korektę menu odłożył do następnego dnia. Audyt kodu: brak lokalnej definicji ikony `info` mimo deklaracji w HTML. Wymagania odnotowano w PLAN.md; nie rozpoczęto zmian kodu, nie zmieniono wersji ani nie opublikowano nowego obrazu/release. Beta i main pozostały bez zmian. Poprawiony helper i blok 23:22 obowiązują nadal, odbiór właściciela oczekuje.

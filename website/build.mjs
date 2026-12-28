@@ -42,7 +42,7 @@ volumes:
 const source='docker compose up --build -d';
 rmSync(out,{force:true,recursive:true});mkdirSync(out,{recursive:true});
 mkdirSync(join(out,'assets'));mkdirSync(join(out,'pl'));
-for(const file of ['logo.svg','spd-web-logo.webp','demo.png']) copyFileSync(join(here,'assets',file),join(out,'assets',file));
+for(const file of ['logo.svg','spd-web-logo.webp','demo-en.png','demo-pl.png']) copyFileSync(join(here,'assets',file),join(out,'assets',file));
 copyFileSync(join(root,'LICENSE'),join(out,'LICENSE.txt'));
 writeFileSync(join(out,'page.css'),css);writeFileSync(join(out,'.nojekyll'),'');
 for(const lang of ['en','pl']){
@@ -66,7 +66,7 @@ for(const lang of ['en','pl']){
 <div class="language" aria-label="Language"><a lang="en" hreflang="en" href="${up}"${lang==='en'?' aria-current="page"':''}>EN</a><a lang="pl" hreflang="pl" href="${up}pl/"${lang==='pl'?' aria-current="page"':''}>PL</a></div>
 </div></header>
 <main id="content" class="wrap">
-<section class="hero"><div class="hero-text"><span class="eyebrow">SELF-HOSTED · OPEN SOURCE · v${imageTag}</span><h1>${enc(t.hero)}</h1><p class="lead">${enc(t.intro)}</p><div class="actions"><a class="button primary" href="#install">${enc(t.main)}</a><a class="button" href="#manual">${enc(t.secondary)}</a></div></div><figure><a href="${up}assets/demo.png"><img src="${up}assets/demo.png" width="1280" height="770" alt="${enc(t.caption)}"></a><figcaption>${enc(t.caption)}</figcaption></figure></section>
+<section class="hero"><div class="hero-text"><span class="eyebrow">SELF-HOSTED · OPEN SOURCE · v${imageTag}</span><h1>${enc(t.hero)}</h1><p class="lead">${enc(t.intro)}</p><div class="actions"><a class="button primary" href="#install">${enc(t.main)}</a><a class="button" href="#manual">${enc(t.secondary)}</a></div></div><figure><a href="${up}assets/demo-${lang}.png"><img src="${up}assets/demo-${lang}.png" width="1280" height="770" alt="${enc(t.caption)}"></a><figcaption>${enc(t.caption)}</figcaption></figure></section>
 <section id="features"><h2>${enc(t.nav[0])}</h2><div class="features">${t.features.map(card).join('')}</div></section>
 <section id="install"><h2>${enc(t.nav[1])}</h2><p class="section-lead">${enc(t.installLead)}</p><div class="install-grid"><article><h3>${enc(t.imageTitle)}</h3><p>${enc(t.imageLead)}</p><p><a href="${packages}">${enc(t.packageLink)}</a></p>${snippet(compose)}${snippet('docker compose pull && docker compose up -d')}</article><article><h3>${enc(t.sourceTitle)}</h3><p>${enc(t.sourceLead)}</p>${snippet('git clone --branch beta '+repo+'.git\ncd spdnote\n'+source)}<p class="callout">${enc(t.config)}</p></article></div></section>
 <section id="manual"><h2>${enc(t.nav[2])}</h2><p class="section-lead">${enc(t.manualLead)}</p><div class="manual">${t.manual.map(card).join('')}</div></section>

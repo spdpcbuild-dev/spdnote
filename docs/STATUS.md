@@ -110,3 +110,6 @@ Zaimplementowano osobne kontrolki Język/Motyw w zatwierdzonej kolejności Searc
 
 ### Weryfikacja 0.9.5-beta.1 i publikacja oczekująca
 Kod `6b30acc9f85cd2c509f2ac3ef4d86b4f1d519c0d` ma pełny [CI 52403261781](https://github.com/spdpcbuild-dev/spdnote/actions/runs/52403261781) success: 20/20, guard 4/4, testy audytu 4/4, sześć Chromium, AMD64/ARM64. Beta wskazuje ten zweryfikowany kod. Lokalny blok z publicznego repozytorium przekazano 28.12.2026, 23:58 CET i zapisano w bloki.md. [Audyt/publikacja 52403641603](https://github.com/spdpcbuild-dev/spdnote/actions/runs/52403641603): niezależny lokalny audyt **obu** obrazów success (28 zgodnych plików, 13 warstw, pusty /data), przed jakimkolwiek push; GHCR odrzuciło HEAD blob 403 Forbidden mimo poprawnego logowania. Manifest i prerelease pominięte; uprawnienia pakietu do wyjaśnienia. Nie opublikowano jeszcze beta.1 ani nie zmieniono latest/main. Odbiór właściciela niepotwierdzony.
+
+
+29.12.2026, 00:05 CET: właściciel potwierdził uruchomienie poprawionego SPDnote 0.9.5-beta.1 z lokalnego bloku. Odbiór całości funkcji pozostaje otwarty. Publiczny obraz tamtego wydania nadal oczekuje na uprawnienie GHCR; kod lokalny i CI zaudytowane.

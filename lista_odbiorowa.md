@@ -26,3 +26,5 @@ Kod `archiwalny commit`, archiwalny zapis (repozytorium prywatne), archiwalny za
 - [ ] O SPDnote w menu konta i ustawieniach, rzeczywista wersja, GPL, linki, kopiowanie informacji; ręczne sprawdzenie aktualizacji, bez automatycznej instalacji. Niedostępne repo obsługiwane czytelnym komunikatem.
 - [ ] Potwierdź zachowanie istniejących danych, logowanie, współdzielone notesy, załączniki, mobilny układ i stopkę po aktualizacji.
 - [ ] Po świadomej decyzji o historii i widoczności sprawdź README PL/EN oraz stronę produktu, pobranie obrazu i świeżą instalację na odrębnej instancji.
+
+**29.12.2026, 00:05 CET:** [x] Właściciel potwierdził uruchomienie poprawionego 0.9.5-beta.1 po lokalnej aktualizacji. Pozostałe kroki odbioru nie są automatycznie zaznaczone jako zaliczone. Publiczny obraz GHCR jeszcze oczekuje na uprawnienia pakietu.

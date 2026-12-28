@@ -176,3 +176,6 @@ Uzgodnione wymagania na następne prace:
 
 ## Mała korekta 0.9.5-beta.1 — nagłówek i ikona About
 Właściciel wznowił wcześniej uzgodnioną drobną korektę; całościowa reorganizacja menu pozostaje na osobny etap. Niezależne przyciski Język i Motyw dokładnie po wyszukiwaniu, przed menu użytkownika, w tej kolejności; selektory alfabetycznie według języka, zapisywane istniejące preferencje konta. Usunięcie zdublowanych selektorów z ustawień, zachowanie PIN, kosza i About. Ikona informacji przy O SPDnote oraz w ustawieniach, responsywność i dostępność na telefonie. Odrębne wydanie 0.9.5-beta.1 po pełnym CI i audycie obrazów; poprzedniego wydania nie nadpisywać. Bez zmian main/latest.
+
+### Kolejny audyt menu i tłumaczeń — 29.12.2026
+Podczas generowania rzeczywistych zrzutów witryny potwierdzono brak tłumaczenia przycisku „Powtórz checklistę” w angielskim widoku edytora. Przy kolejnej zaplanowanej całościowej korekcie menu/i18n dodać właściwą etykietę EN („Repeat checklist”), zachować działanie PL i zweryfikować pełną lokalizację obu języków w rzeczywistym Chromium. Nie poprawiać zrzutu ręcznie ani nie zmieniać funkcji bez osobnej autoryzacji.

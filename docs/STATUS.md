@@ -113,3 +113,6 @@ Kod `6b30acc9f85cd2c509f2ac3ef4d86b4f1d519c0d` ma pełny [CI 52403261781](https:
 
 
 29.12.2026, 00:05 CET: właściciel potwierdził uruchomienie poprawionego SPDnote 0.9.5-beta.1 z lokalnego bloku. Odbiór całości funkcji pozostaje otwarty. Publiczny obraz tamtego wydania nadal oczekuje na uprawnienie GHCR; kod lokalny i CI zaudytowane.
+
+## 29.12.2026 — zrzuty witryny PL/EN
+Dev commit `51c7b4608c0aec5d8638c42f6bf96779e9299aee`: zaktualizowano zrzuty z rzeczywistej aplikacji 0.9.5-beta.1 w dwóch językach (1280×770, osobne jednorazowe bazy, równoważne fikcyjne notesy), bez modyfikowania obrazu, wersji lub kodu aplikacji. Sprawdzono rzeczywiste elementy nagłówka i treść obu notatek; lokalny generator/check PASS, [dev Project page 52410052333](https://github.com/spdpcbuild-dev/spdnote/actions/runs/52410052333) check success. Beta zaktualizowana wyłącznie o zmiany witryny. Publikacja Pages wymaga potwierdzenia aktualnej wersji na żywo. W EN rzeczywiście widoczny jest jeszcze polski przycisk „Powtórz checklistę”; zapisano korektę do PLAN na kolejny etap menu/i18n. Nie retuszowano zrzutu. GHCR beta.1 nadal oczekuje na uprawnienia pakietu; brak nowych obrazów i zmian main/latest.

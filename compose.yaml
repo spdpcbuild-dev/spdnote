@@ -1,0 +1,17 @@
+services:
+  spdnote:
+    build: .
+    image: ${SPDNOTE_IMAGE:-spdnote:0.9.5-beta}
+    container_name: spdnote
+    hostname: spdnote
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${HOST_PORT:-8080}:8080"
+    environment:
+      TZ: Europe/Warsaw
+      BASE_URL: ${BASE_URL:-http://localhost:8080}
+      MAX_UPLOAD_MB: "25"
+    volumes:
+      - spdnote-data:/data
+volumes:
+  spdnote-data:

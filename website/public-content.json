@@ -1,0 +1,90 @@
+{
+  "release": {
+    "version": "0.9.5-beta",
+    "status": "beta",
+    "en": ["Classic notebook workspace: notebook list, section tabs and a page list.", "Sharing with read and edit permissions, account invitations and revocation.", "Rich text, checklists, attachments, search, tags, backlinks and quick capture.", "Local drafts, backups and exports; responsive interface with two themes."],
+    "pl": ["Klasyczny układ notatnika: lista notesów, zakładki sekcji i lista stron.", "Współdzielenie z uprawnieniami odczytu i edycji, zaproszenia i cofanie dostępu.", "Formatowany tekst, checklisty, załączniki, wyszukiwanie, tagi, linki zwrotne i szybkie notatki.", "Lokalne szkice, kopie zapasowe i eksport; responsywny interfejs z dwoma motywami."]
+  },
+  "en": {
+    "title": "SPDnote — your notebooks, your server",
+    "description": "A collaborative, self-hosted notebook for your home lab, family and personal projects.",
+    "skip": "Skip to content",
+    "nav": ["Features", "Installation", "Manual", "Releases"],
+    "hero": "Your notebooks. Your server.",
+    "intro": "A familiar notebook workspace for everyday plans and technical documentation. Organize ideas in notebooks, sections and pages, and share them with people you invite.",
+    "main": "Install SPDnote",
+    "secondary": "Read the manual",
+    "caption": "Actual application interface, populated with fictional demonstration data.",
+    "features": [
+      ["Structure that feels familiar", "Organize notebooks, section groups and pages. Add color, move pages and edit directly in the workspace."],
+      ["Shared notebooks", "Invite household members or teammates, decide who can read or edit and revoke access when needed."],
+      ["Notes and tasks together", "Rich text, code snippets, checklists, images, PDFs and attachments. Search, tag, link and capture notes quickly."],
+      ["Data under your control", "Run on your own Docker host. Back up your data and export your notes. Protect selected notebooks with a PIN."],
+      ["Desktop and mobile", "A responsive workspace, dark and light themes, English and Polish. Use a trusted VPN for access away from home."],
+      ["Home lab integration", "Versioned, scoped read-only widget API for external dashboards such as SPDpage. Access protected notebooks is excluded."]
+    ],
+    "installLead": "Docker with the Compose plugin is required. The source version shown on this site is a beta candidate, not an assurance of a published container or production release.",
+    "imageTitle": "Published container (when available)",
+    "imageLead": "Verify this exact tag is publicly available in Packages and the matching release notes before using it. Save the configuration below as compose.yaml. If it is not published yet, use the source checkout below.",
+    "sourceTitle": "Build from source",
+    "sourceLead": "Open the public repository, clone a reviewed branch or checkout the release commit, and run:",
+    "config": "Both examples bind to localhost for safe first-time setup. Keep the data volume, and set BASE_URL to the exact external origin if you later enable network access. Prefer HTTPS and a VPN; do not expose an uninitialized instance. Do not copy a beta installation over your only copy of important notes.",
+    "manualLead": "Get started in a few minutes.",
+    "manual": [
+      ["Create your account", "Open http://localhost:8080 on the host (or through an SSH tunnel). The first-run wizard creates the administrator. Use a unique password of at least ten characters."],
+      ["Create a notebook", "Choose a name and color. Add sections and pages; use the notes editor or a checklist template. Changes are saved within your own instance."],
+      ["Invite and share", "Use the account menu to create a time-limited invitation, then share a notebook with a registered user. Choose read or edit permission. Invitations are transferred manually; no mail service is required."],
+      ["Protect access", "Set a numeric 4–6 digit PIN for selected notebooks. PIN protection controls access; do not confuse it with encryption of every stored file. Keep normal account passwords strong."],
+      ["Back up and update", "Keep /data persistent. Export or back up regularly and verify restoration. Before an update, back up data and review the release notes; stop if the old database is not found."],
+      ["Use the widget API", "Create a scoped API key from the account menu, grant only the needed read permissions, and keep it server-side. The API exposes /api/v1/widget/summary, /recent, /favourites and /tasks under /api/v1/widget. Use trusted TLS and never put a key in a URL."]
+    ],
+    "releaseLead": "Source-version highlights (beta candidate). Published artifacts and final release status are authoritative on GitHub.",
+    "releaseLink": "GitHub Releases",
+    "packageLink": "Container packages",
+    "license": "License",
+    "licenseLead": "Free and open-source software under the GNU GPL v3 only. Read the license for its terms and warranty disclaimer.",
+    "contact": "Report a problem / request a feature",
+    "footer": "Designed by"
+  },
+  "pl": {
+    "title": "SPDnote — Twój notatnik, Twój serwer",
+    "description": "Wieloużytkownikowy notatnik self-hosted do homelabu, dla rodziny i projektów osobistych.",
+    "skip": "Przejdź do treści",
+    "nav": ["Funkcje", "Instalacja", "Instrukcja", "Wydania"],
+    "hero": "Twój notatnik. Twój serwer.",
+    "intro": "Znajomy układ notatnika do codziennych planów i dokumentacji technicznej. Organizuj pomysły w notesach, sekcjach i stronach, a następnie udostępniaj je zaproszonym osobom.",
+    "main": "Zainstaluj SPDnote",
+    "secondary": "Przeczytaj instrukcję",
+    "caption": "Rzeczywisty interfejs aplikacji wypełniony fikcyjnymi danymi demonstracyjnymi.",
+    "features": [
+      ["Znajoma struktura", "Organizuj notesy, grupy sekcji i strony. Wybieraj kolory, przenoś strony i edytuj je bezpośrednio w obszarze roboczym."],
+      ["Współdzielone notesy", "Zapraszaj domowników lub współpracowników, nadawaj uprawnienia do odczytu i edycji oraz cofaj dostęp w razie potrzeby."],
+      ["Notatki i zadania razem", "Formatowany tekst, fragmenty kodu, checklisty, obrazy, PDF i załączniki. Wyszukuj, dodawaj tagi, powiązania i szybkie notatki."],
+      ["Dane pod Twoją kontrolą", "Uruchom aplikację na własnym hoście Docker. Wykonuj kopie zapasowe i eksportuj notatki. Zabezpieczaj wybrane notesy PIN-em."],
+      ["Komputer i telefon", "Responsywny interfejs, jasny i ciemny motyw oraz język polski i angielski. Poza domem korzystaj z zaufanego VPN."],
+      ["Integracja z homelabem", "Wersjonowane API odczytu dla zewnętrznych dashboardów, np. SPDpage, z kluczami o ograniczonym zakresie. Nie udostępnia chronionych notesów."]
+    ],
+    "installLead": "Wymagany Docker z wtyczką Compose. Wersja kodu wskazana na tej stronie jest kandydatem bety, a nie potwierdzeniem publikacji obrazu lub wydania produkcyjnego.",
+    "imageTitle": "Opublikowany kontener (gdy dostępny)",
+    "imageLead": "Przed użyciem sprawdź obecność dokładnie tego tagu w Packages i odpowiadające mu informacje o wydaniu. Zapisz konfigurację poniżej jako compose.yaml. Jeśli obraz nie jest jeszcze publiczny, skorzystaj z kodu źródłowego poniżej.",
+    "sourceTitle": "Budowa z kodu źródłowego",
+    "sourceLead": "Otwórz publiczne repozytorium, sklonuj sprawdzoną gałąź lub wybierz commit wydania i uruchom:",
+    "config": "Oba przykłady wiążą port z localhostem, by bezpiecznie wykonać pierwszą konfigurację. Zachowaj wolumen danych i ustaw BASE_URL zgodnie z rzeczywistym adresem zewnętrznym przy zmianie dostępu sieciowego. Preferuj HTTPS i VPN. Nie wystawiaj niezainicjalizowanej instancji. Nie testuj bety na jedynej kopii ważnych notatek.",
+    "manualLead": "Rozpocznij pracę w kilka minut.",
+    "manual": [
+      ["Utwórz konto", "Otwórz http://localhost:8080 na hoście (lub przez tunel SSH). Kreator pierwszego uruchomienia tworzy administratora. Ustaw unikalne hasło o długości co najmniej 10 znaków."],
+      ["Utwórz notes", "Wybierz nazwę i kolor. Dodaj sekcje i strony, korzystaj z edytora lub szablonu checklisty. Zmiany zapisują się w Twojej instancji."],
+      ["Zaproś i udostępnij", "W menu konta utwórz zaproszenie z ograniczonym czasem ważności, a następnie udostępnij notes zarejestrowanej osobie. Wybierz odczyt lub edycję. Przekazujesz zaproszenie ręcznie, bez serwera poczty."],
+      ["Zabezpiecz dostęp", "Ustaw PIN złożony z 4–6 cyfr dla wybranych notesów. PIN ogranicza dostęp, nie oznacza szyfrowania każdego zapisanego pliku. Zadbaj o silne hasła do kont."],
+      ["Kopie i aktualizacje", "Zachowaj trwały wolumen /data. Regularnie wykonuj kopie lub eksport i sprawdzaj przywracanie. Przed aktualizacją zrób kopię i przeczytaj informacje o wydaniu. Jeżeli nie odnajdziesz poprzedniej bazy, przerwij aktualizację."],
+      ["Korzystaj z API widżetu", "Utwórz w menu konta klucz API o ograniczonym zakresie. Przyznaj tylko potrzebne uprawnienia odczytu i zachowaj klucz po stronie serwera. Dostępne są /api/v1/widget/summary, /recent, /favourites i /tasks w bazie /api/v1/widget. Weryfikuj TLS i nie przekazuj klucza w URL."]
+    ],
+    "releaseLead": "Najważniejsze funkcje wersji kodu (kandydat bety). Stan opublikowanych obrazów i wydań sprawdzaj na GitHubie.",
+    "releaseLink": "Wydania GitHub",
+    "packageLink": "Pakiety kontenerowe",
+    "license": "Licencja",
+    "licenseLead": "Darmowe oprogramowanie open source na licencji GNU GPL wyłącznie w wersji 3. Warunki i wyłączenie gwarancji opisano w licencji.",
+    "contact": "Zgłoś błąd lub propozycję",
+    "footer": "Designed by"
+  }
+}

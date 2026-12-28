@@ -1,0 +1,15 @@
+# Proposed configuration for a future SPDpage widget, not supported by SPDpage yet.
+# The token must be retrieved by the SPDpage server for the logged-in user;
+# do not send it to the browser or store it in shared/public YAML.
+widget:
+  type: spdnote
+  url: https://spdnote.example.lan
+  tokenFrom: user-secret:spdnote
+  show:
+    - summary
+    - recent
+    - favourites
+    - tasks
+    - status
+  limit: 5
+  # Required scopes: summary:read, notes:read, tasks:read, status:read

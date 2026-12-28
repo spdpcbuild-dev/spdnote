@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="72" viewBox="0 0 240 72" role="img" aria-labelledby="title">
+  <title id="title">SPDnote — logotyp na jasnym tle</title>
+  <g transform="translate(4 4)"><rect x="2" y="2" width="60" height="60" rx="14" fill="#215EBA"/>
+  <rect x="16" y="10" width="36" height="44" rx="5" fill="#FFFFFF"/>
+  <path d="M43 10h6v9l-3-2-3 2z" fill="#78E0C1"/>
+  <g fill="none" stroke="#15458D" stroke-width="2.8" stroke-linecap="round">
+    <path d="M20 19h-7a3 3 0 0 1 0-6h7"/>
+    <path d="M20 35h-7a3 3 0 0 1 0-6h7"/>
+    <path d="M20 51h-7a3 3 0 0 1 0-6h7"/>
+  </g>
+  <path d="M28 39V25l13 14V25" fill="none" stroke="#215EBA" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="79" y="46" font-family="Manrope, Segoe UI, sans-serif" font-size="35" letter-spacing="-1.4" fill="#17283D"><tspan font-weight="750">SPD</tspan><tspan font-weight="500" fill="#1D5FBE">note</tspan></text>
+</svg>

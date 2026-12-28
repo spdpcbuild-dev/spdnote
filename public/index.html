@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>SPDnote</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/knowledge.css"><script defer src="/icons.js"></script><script type="module" src="/app.js"></script></head>
+<body><main id="spd-app" data-theme="dark">
+<section class="auth" id="auth" hidden></section>
+<div class="app" id="app" hidden>
+<header class="top">
+<button class="mobile-only" data-action="drawer-left" aria-label="Notesy"><i data-lucide="panel-left"></i></button>
+<a class="brand" id="home-link" href="/" aria-label="SPDnote — strona główna"><span class="brand-icon"><img src="/logo.svg" alt=""></span><span class="brand-wordmark"><strong>SPD</strong><span>note</span></span></a>
+<label class="search desktop-only"><i data-lucide="search"></i><input id="search" type="search" placeholder="Szukaj w notatkach…" aria-label="Szukaj"></label>
+<button class="mobile-only" data-action="search" aria-label="Szukaj"><i data-lucide="search"></i></button>
+<div class="person" id="person">
+<button class="user-menu-toggle" id="user-menu-toggle" type="button" aria-label="Menu użytkownika" aria-expanded="false" aria-controls="user-menu" title="Menu użytkownika"><span class="avatar" id="avatar" aria-hidden="true"></span><span class="name desktop-only" id="user-name"></span><i data-lucide="chevron-down"></i></button>
+<nav id="user-menu" class="user-menu" aria-label="Konto użytkownika" hidden>
+<div class="user-menu-identity"><strong id="user-menu-name"></strong><small id="user-menu-email"></small><span class="user-menu-role" id="user-menu-role"></span></div>
+<div class="user-menu-group">
+<button type="button" data-action="profile"><i data-lucide="user"></i>Moje konto</button>
+<button type="button" data-action="settings"><i data-lucide="settings"></i>Ustawienia</button>
+<button type="button" data-action="about"><i data-lucide="info"></i>O SPDnote</button>
+<button type="button" data-action="portability"><i data-lucide="archive"></i>Kopie i migracja</button><button type="button" data-action="keys"><i data-lucide="key-round"></i>Klucze API</button>
+</div>
+<div class="user-menu-group" id="user-menu-admin" hidden>
+<button type="button" data-action="accounts"><i data-lucide="users"></i>Użytkownicy i zaproszenia</button>
+<button type="button" data-action="invite"><i data-lucide="user-plus"></i>Zaproś użytkownika</button>
+</div>
+<div class="user-menu-group"><button class="user-menu-logout" type="button" data-action="logout"><i data-lucide="log-out"></i>Wyloguj się</button></div>
+</nav></div>
+<button class="mobile-only" data-action="drawer-right" aria-label="Strony"><i data-lucide="panel-right"></i></button>
+</header>
+<div class="layout"><nav class="sidebar" aria-label="Notesy">
+<div class="side-head"><span>Notesy</span><button class="nav-add" data-action="new-book" aria-label="Nowy notes"><i data-lucide="plus"></i><span>Nowy</span></button><button class="mobile-only" data-action="drawer-close" aria-label="Zamknij">×</button></div>
+<div class="notebook-quick">
+<button class="navitem" data-action="favourites"><i data-lucide="star"></i><span>Ulubione</span></button>
+<button class="navitem" data-action="recent"><i data-lucide="clock"></i><span>Ostatnie</span></button></div>
+<div id="books"></div>
+<div class="notebook-tools"><div class="section-label">Narzędzia</div>
+<button class="navitem" data-action="knowledge-tasks"><i data-lucide="list-checks"></i><span>Moje zadania</span></button>
+<button class="navitem" data-action="knowledge-capture"><i data-lucide="square-plus"></i><span>Szybka notatka</span></button>
+<button class="navitem" data-action="templates"><i data-lucide="layout-template"></i><span>Szablony</span></button>
+<button class="navitem" data-action="trash"><i data-lucide="trash-2"></i><span>Kosz</span></button></div>
+</nav>
+<section class="workspace">
+<div class="bookhead">
+<div class="book-ident"><span id="book-colour" class="notebook-marker" hidden></span><span class="book-title" id="book-title"></span><span class="muted" id="breadcrumb"></span></div>
+<span class="spacer"></span>
+<div class="book-actions">
+<button class="nav-control" data-action="focus" aria-label="Widok" title="Maksymalizuj edytor"><i data-lucide="maximize-2"></i><span>Widok</span></button>
+<button class="nav-control" data-action="manage-book" id="manage-book" aria-label="Zarządzaj notesem" hidden><i data-lucide="settings"></i><span>Zarządzaj notesem</span><i class="nav-chevron" data-lucide="chevron-down"></i></button>
+<button class="primary" data-action="share" id="share"><i data-lucide="users"></i><span>Udostępnij</span></button>
+</div></div>
+<div class="section-region">
+<div class="section-bar">
+<div class="tabs" id="tabs" role="navigation" aria-label="Sekcje"></div>
+<button class="nav-control" data-action="manage-section" id="manage-section" aria-label="Zarządzaj sekcją" hidden><i data-lucide="settings"></i><span>Zarządzaj sekcją</span><i class="nav-chevron" data-lucide="chevron-down"></i></button>
+</div>
+<div id="section-group-menu" role="region" aria-label="Grupa sekcji" hidden></div>
+</div>
+<div class="editor-tools" id="tools">
+<button data-cmd="undo" aria-label="Cofnij"><i data-lucide="undo-2"></i></button><button data-cmd="redo" aria-label="Ponów"><i data-lucide="redo-2"></i></button><div class="divider"></div>
+<button data-cmd="formatBlock" data-value="h2">Nagłówek</button><button data-cmd="bold" aria-label="Pogrubienie"><i data-lucide="bold"></i></button><button data-cmd="italic" aria-label="Kursywa"><i data-lucide="italic"></i></button><button data-cmd="underline" aria-label="Podkreśl"><i data-lucide="underline"></i></button><div class="divider"></div>
+<button data-cmd="insertUnorderedList" aria-label="Lista"><i data-lucide="list"></i></button><button data-action="checklist" aria-label="Checklista"><i data-lucide="list-checks"></i></button><button data-action="table" aria-label="Tabela"><i data-lucide="table"></i></button><button data-action="attach" aria-label="Załącznik"><i data-lucide="paperclip"></i></button><button data-action="link">Link</button><button data-action="draw">Rysunek</button><button data-action="free-block">Blok</button><button data-cmd="formatBlock" data-value="pre">Kod</button><button data-cmd="formatBlock" data-value="blockquote">Cytat</button>
+</div>
+<article class="document" id="document"><div id="empty"></div><div id="editor" hidden><h1 id="title" contenteditable="true" aria-label="Tytuł"></h1><div class="doc-meta"><span id="meta"></span><span id="presence" aria-live="polite"></span><button data-action="resolve-conflict" id="resolve-conflict" hidden>Rozwiąż konflikt</button><button data-action="favourite" aria-label="Ulubiona"><i data-lucide="star"></i></button><button data-action="history">Historia</button><button class="page-manage-compact" data-action="manage-page" aria-label="Zarządzaj stroną"><i data-lucide="settings"></i><span>Zarządzaj stroną</span></button><button data-action="knowledge-tags">Tagi</button><button data-action="knowledge-links">Powiązania</button><button data-action="knowledge-ocr">OCR</button><button data-action="repeat-checklist">Powtórz checklistę</button><button data-action="export-page">Eksportuj</button></div><div class="doc-body" id="body" contenteditable="true" data-placeholder="Zacznij pisać…" aria-label="Treść"></div><div id="tasks"></div><div id="attachments"></div></div></article>
+</section>
+<aside class="pages" aria-label="Strony"><div class="side-head"><span>Strony</span><span id="page-count" class="muted" aria-live="polite"></span><button class="mobile-only" data-action="drawer-close" aria-label="Zamknij">×</button></div><button class="add-page" id="add-page" data-action="new-page"><i data-lucide="plus"></i><span>Nowa strona</span></button><div id="pages"></div><div class="page-actions" id="page-actions" hidden><button class="nav-control" data-action="manage-page" id="manage-page" aria-label="Zarządzaj stroną"><i data-lucide="settings"></i><span>Zarządzaj stroną</span><i class="nav-chevron" data-lucide="chevron-down"></i></button></div></aside>
+</div><div class="footer"><span id="status"></span><nav class="brand-links"><a href="https://buymeacoffee.com/spdpc" target="_blank" rel="noopener noreferrer"><i data-lucide="coffee"></i>Buy me a coffee</a><a href="https://spdpc.pl" target="_blank" rel="noopener noreferrer">Designed by <img src="/spdpc.png" alt="SPD PC" width="16" height="16"></a><a class="footer-github" href="https://github.com/spdpcbuild-dev/spdnote" target="_blank" rel="noopener noreferrer" aria-label="SPDnote na GitHubie"><i data-lucide="github"></i><span id="brand-version">SPDnote v0.9.5-beta</span></a></nav><span id="version"></span></div>
+<div class="shade" data-action="drawer-close"></div>
+<div class="modal" id="modal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="dialog-title"><h2 id="modal-title"></h2><button data-action="modal-close">×</button></div><div id="modal-body"></div><p class="error" id="modal-error"></p></div></div>
+<input id="file" type="file" multiple hidden>
+</div></main></body></html>

@@ -1,0 +1,9 @@
+node_modules
+.git
+data
+*.sqlite*
+.env
+docs/*
+!docs/third-party/
+!docs/third-party/**
+tests

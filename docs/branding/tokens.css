@@ -1,0 +1,37 @@
+/* SPDnote Atlantic — approved visual identity, 2026-12-28. */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --spd-bg: #E9EFF6;
+  --spd-surface: #F7F9FC;
+  --spd-raised: #EDF3F9;
+  --spd-paper: #FFFFFF;
+  --spd-text: #17283D;
+  --spd-muted: #52667D;
+  --spd-line: #D8E1EC;
+  --spd-accent: #1D5FBE;
+  --spd-on-accent: #FFFFFF;
+  --spd-selected: #E3EDFC;
+  --spd-success: #13724F;
+  --spd-danger: #B42332;
+  --spd-warning: #9B560A;
+  --spd-brand-blue: #215EBA;
+  --spd-brand-mint: #78E0C1;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --spd-bg: #101A28;
+  --spd-surface: #152335;
+  --spd-raised: #1B2B40;
+  --spd-paper: #1B293B;
+  --spd-text: #EDF4FC;
+  --spd-muted: #B3C4D8;
+  --spd-line: #2C4056;
+  --spd-accent: #75B2FF;
+  --spd-on-accent: #08182D;
+  --spd-selected: #233B58;
+  --spd-success: #69D9AD;
+  --spd-danger: #FF9B9B;
+  --spd-warning: #F3BD70;
+  --spd-brand-blue: #215EBA;
+  --spd-brand-mint: #78E0C1;
+}

@@ -1,0 +1,60 @@
+name: DEV check
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: timeout 180 sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update && timeout 180 sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y zip unzip tesseract-ocr tesseract-ocr-pol tesseract-ocr-eng poppler-utils
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: python3 scripts/test_deploy_guard.py
+      - run: python3 -m unittest discover -s tests -p test_public_image_audit.py
+      - run: bash -n scripts/deploy-local-dev.sh scripts/restore-local-backup.sh scripts/ci-container-smoke.sh
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: timeout 180 sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 update && timeout 180 sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y zip unzip tesseract-ocr tesseract-ocr-pol tesseract-ocr-eng poppler-utils
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright@1.57.0
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser-smoke.mjs
+      - run: node tests/collaboration-browser.mjs
+      - run: node tests/knowledge-browser.mjs
+      - run: node tests/trash-browser.mjs
+      - run: node tests/about-browser.mjs
+  container:
+    needs: checks
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        platform: [linux/amd64, linux/arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: ${{ matrix.platform }}
+          load: true
+          tags: spdnote:ci
+      - name: Smoke container (native AMD64 / emulated ARM64)
+        shell: bash
+        run: |
+          test "$(docker image inspect spdnote:ci --format '{{.Os}}/{{.Architecture}}')" = '${{ matrix.platform }}'
+          bash scripts/ci-container-smoke.sh

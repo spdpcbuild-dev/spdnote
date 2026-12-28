@@ -1,0 +1,183 @@
+openapi: 3.1.0
+info:
+  title: SPDnote widget API
+  version: 0.9.5-beta
+  description: >-
+    Implemented read-only API for the server/web beta candidate.
+    All data is filtered by current user, key scopes and allowed notebooks.
+    PIN-protected notebooks and their descendants are always excluded from widget
+    endpoints. Trashed items are also excluded. Keys are read-only and revocable.
+servers:
+  - url: /api/v1
+security:
+  - WidgetKey: []
+paths:
+  /widget/summary:
+    get:
+      operationId: widgetSummary
+      description: Requires summary:read. The optional tasks field also requires tasks:read.
+      responses:
+        '200':
+          description: Counts of accessible, unlocked (non-PIN) resources
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [notebooks, sharedNotebooks, pages]
+                properties:
+                  notebooks: {type: integer, minimum: 0}
+                  sharedNotebooks: {type: integer, minimum: 0}
+                  pages: {type: integer, minimum: 0}
+                  tasks: {$ref: '#/components/schemas/TaskCounts'}
+              example:
+                notebooks: 4
+                sharedNotebooks: 2
+                pages: 19
+                tasks: {completed: 12, pending: 5, total: 17}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '429': {$ref: '#/components/responses/RateLimit'}
+  /widget/recent:
+    get:
+      operationId: widgetRecent
+      description: Requires notes:read; ordered by updatedAt descending, with stable ID tie-breaker.
+      parameters:
+        - {$ref: '#/components/parameters/Limit'}
+      responses:
+        '200':
+          description: Visible recently modified pages
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PageList'}
+              example:
+                items:
+                  - id: 8fae0995-b13a-4f3d-b8fa-5c78b2198d76
+                    title: Lista zakupów
+                    notebookTitle: Dom
+                    sectionTitle: Zakupy
+                    href: https://spdnote.example.lan/notebooks/b6ecd0c8-340c-40b5-a8ce-fd73f29088cc/sections/cd099003-d057-4831-8c82-3ecd4ed6f65b/pages/8fae0995-b13a-4f3d-b8fa-5c78b2198d76
+                    updatedAt: '2026-12-28T08:30:00Z'
+                    favourite: true
+                    pinned: true
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '422': {$ref: '#/components/responses/InvalidLimit'}
+        '429': {$ref: '#/components/responses/RateLimit'}
+  /widget/favourites:
+    get:
+      operationId: widgetFavourites
+      description: Requires notes:read; user-specific favourites or pinned notes, pinned first.
+      parameters:
+        - {$ref: '#/components/parameters/Limit'}
+      responses:
+        '200':
+          description: Personal saved pages
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PageList'}
+              example: {items: []}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '422': {$ref: '#/components/responses/InvalidLimit'}
+        '429': {$ref: '#/components/responses/RateLimit'}
+  /widget/tasks:
+    get:
+      operationId: widgetTasks
+      description: Requires tasks:read; aggregated across visible checklist tasks, including purchases and executed test items; independent of OK/NOK.
+      responses:
+        '200':
+          description: Current task counts
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/TaskCounts'}
+              example: {completed: 12, pending: 5, total: 17}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '429': {$ref: '#/components/responses/RateLimit'}
+  /status:
+    get:
+      operationId: status
+      description: Requires status:read. No private notebook data.
+      responses:
+        '200':
+          description: Ready
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Status'}
+              example: {status: ok, version: 0.9.5-beta}
+        '503':
+          description: Not ready
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Status'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /health:
+    get:
+      operationId: health
+      security: []
+      responses:
+        '200':
+          description: Minimal public process health
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: {const: ok}
+                  version: {type: string}
+                required: [status, version]
+        '503':
+          description: Not ready (no private details)
+components:
+  securitySchemes:
+    WidgetKey:
+      type: http
+      scheme: bearer
+      description: Individual opaque key; scope enforcement on each endpoint. No key in URLs.
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      schema: {type: integer, minimum: 1, maximum: 50, default: 10}
+  responses:
+    Unauthorized:
+      description: Missing, expired or revoked key
+    Forbidden:
+      description: Missing scope
+    InvalidLimit:
+      description: Limit must be an integer between 1 and 50
+    RateLimit:
+      description: Rate limit exceeded
+  schemas:
+    TaskCounts:
+      type: object
+      required: [completed, pending, total]
+      properties:
+        completed: {type: integer, minimum: 0}
+        pending: {type: integer, minimum: 0}
+        total: {type: integer, minimum: 0}
+    PageList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required: [id, title, notebookTitle, sectionTitle, href, updatedAt, favourite, pinned]
+            properties:
+              id: {type: string, format: uuid}
+              title: {type: string}
+              notebookTitle: {type: string}
+              sectionTitle: {type: string}
+              href: {type: string, format: uri}
+              updatedAt: {type: string, format: date-time}
+              favourite: {type: boolean}
+              pinned: {type: boolean}
+    Status:
+      type: object
+      required: [status]
+      properties:
+        status: {type: string, enum: [ok, unavailable]}
+        version: {type: string}

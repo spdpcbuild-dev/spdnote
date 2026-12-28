@@ -8,10 +8,10 @@ test('B1 checkpoint: health, first admin, authenticated notebook and page creati
  const dir=mkdtempSync(join(tmpdir(),'spdnote-test-'));const app=createApp({dataDir:dir});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+app.server.address().port;
  try {
   let res=await fetch(base+'/');assert.equal(res.status,200);assert.match(await res.text(),/SPDnote/);res=await fetch(base+'/app.js');assert.equal(res.status,200);assert.match(res.headers.get('content-type'),/javascript/);res=await fetch(base+'/api/v1/health');assert.equal(res.status,200);assert.equal((await res.json()).status,'ok');
-  res=await fetch(base+'/api/v1/bootstrap');assert.equal(res.status,200);assert.deepEqual(await res.json(),{setup:true,version:'0.9.5-beta'});
+  res=await fetch(base+'/api/v1/bootstrap');assert.equal(res.status,200);assert.deepEqual(await res.json(),{setup:true,version:'0.9.5-beta.1'});
   res=await fetch(base+'/api/v1/setup',{method:'POST',headers:{'Content-Type':'application/json',origin:'https://untrusted.example'},body:JSON.stringify({name:'Other',email:'other@example.test',password:'test-password-123'})});assert.equal(res.status,403);
   res=await fetch(base+'/api/v1/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Tester',email:'tester@example.test',password:'test-password-123'})});assert.equal(res.status,201);const {csrf,user}=await res.json();assert.equal(user.admin,true);const cookie=res.headers.get('set-cookie').split(';')[0];
-  res=await fetch(base+'/api/v1/bootstrap');assert.equal(res.status,200);assert.deepEqual(await res.json(),{setup:false,version:'0.9.5-beta'});
+  res=await fetch(base+'/api/v1/bootstrap');assert.equal(res.status,200);assert.deepEqual(await res.json(),{setup:false,version:'0.9.5-beta.1'});
   res=await fetch(base+'/api/v1/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Other',username:'other',password:'test-password-123'})});assert.equal(res.status,409);
   const headers={'Content-Type':'application/json',cookie,'x-spdnote-csrf':csrf};
   res=await fetch(base+'/api/v1/notebooks',{method:'POST',headers,body:JSON.stringify({title:'Test',colour:'blue'})});assert.equal(res.status,201);const b=await res.json();

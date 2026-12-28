@@ -24,7 +24,7 @@ class TestImageAudit(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'unexpected-app-file'):audit.verify_layer(make_tar({'app/private.txt':b'x'}),{})
   with self.assertRaisesRegex(ValueError,'unsafe-tar-entry'):audit.verify_layer(make_tar({'app/../../escape':b'x'}),{})
  def test_configuration_rejects_secret_env(self):
-  image={'Os':'linux','Architecture':'amd64','Config':{'Labels':{'org.opencontainers.image.revision':'a'*40,'org.opencontainers.image.version':'0.9.5-beta'},'Env':['NODE_ENV=production','DATA_DIR=/data','PORT=8080'],'User':'node','Volumes':{'/data':{}},'WorkingDir':'/app','Cmd':['node','src/server.mjs'],'ExposedPorts':{'8080/tcp':{}}}}
+  image={'Os':'linux','Architecture':'amd64','Config':{'Labels':{'org.opencontainers.image.revision':'a'*40,'org.opencontainers.image.version':'0.9.5-beta.1'},'Env':['NODE_ENV=production','DATA_DIR=/data','PORT=8080'],'User':'node','Volumes':{'/data':{}},'WorkingDir':'/app','Cmd':['node','src/server.mjs'],'ExposedPorts':{'8080/tcp':{}}}}
   audit.verify_config(image,'amd64','a'*40)
   image['Config']['Env'].append('SECRET=private-secret')
   with self.assertRaisesRegex(ValueError,'unexpected-image-environment-variable'):audit.verify_config(image,'amd64','a'*40)

@@ -140,7 +140,7 @@ def deploy_standalone(old,old_name,sha):
     if len(sys.argv)>3 and sys.argv[3]=='--check':print('Preflight only: standalone inspect, origin, mounts, ports and network verified. No changes.');return
     state=P.home()/'.spdnote'/'deploy'/'standalone';state.mkdir(parents=True,exist_ok=True,mode=0o700);os.chmod(state,0o700)
     new='spdnote:dev-'+sha;rollback='spdnote:rollback-'+old['Id'][7:19];old_rollback='spdnote-rollback-'+old['Id'][7:19]
-    run('docker','build','--label','org.opencontainers.image.revision='+sha,'--label','org.opencontainers.image.version=0.9.5-beta','-t',new,'.',capture=False)
+    run('docker','build','--label','org.opencontainers.image.revision='+sha,'--label','org.opencontainers.image.version=0.9.5-beta.1','-t',new,'.',capture=False)
     ni=inspect(new);require(ni['Config']['Labels'].get('org.opencontainers.image.revision')==sha,'Image SHA mismatch');expected=expected_standalone_signature(before,ni);run('docker','tag',old['Image'],rollback)
     require(inspect(old_name)['Id']==old['Id'] and standalone_sig(inspect(old_name))==before,'Live standalone container changed; no deployment')
     backupdir=state/('backup-'+time.strftime('%Y%m%d-%H%M%S'));backupdir.mkdir(mode=0o700)
@@ -165,7 +165,7 @@ def deploy_standalone(old,old_name,sha):
                 time.sleep(1)
             else:raise RuntimeError('New standalone healthcheck did not become healthy')
             require_standalone_signature(standalone_sig(current),expected);require(current['Image']==ni['Id'] and current['Config']['Hostname']=='spdnote','Standalone image or hostname differs after recreate')
-            print('SPDnote 0.9.5-beta ready for local acceptance; SHA '+sha+'; backup: '+str(backupdir)+'; stopped rollback container: '+old_rollback)
+            print('SPDnote 0.9.5-beta.1 ready for local acceptance; SHA '+sha+'; backup: '+str(backupdir)+'; stopped rollback container: '+old_rollback)
         except Exception:
             if started:
                 try:run('docker','stop','--time','30','spdnote')
@@ -178,7 +178,7 @@ def deploy_standalone(old,old_name,sha):
             raise
 
 def main():
-    sha=sys.argv[1];require(re.fullmatch('[a-f0-9]{40}',sha),'Invalid SHA');require(json.loads(P('package.json').read_text())['version']=='0.9.5-beta','Unexpected version')
+    sha=sys.argv[1];require(re.fullmatch('[a-f0-9]{40}',sha),'Invalid SHA');require(json.loads(P('package.json').read_text())['version']=='0.9.5-beta.1','Unexpected version')
     try:old=inspect('spdnote')
     except subprocess.CalledProcessError:old=inspect('spdnote-dev')
     old_name=old['Name'].lstrip('/');require(old_name in ('spdnote','spdnote-dev') and old['State']['Running'],'Existing running spdnote required')
@@ -213,7 +213,7 @@ def main():
     if len(sys.argv)>3 and sys.argv[3]=='--check':
         print('Preflight only: live Compose, origin, mounts and port bindings verified. No changes.');return
     before=signature(old);target=('spdnote',*before[1:]);new='spdnote:dev-'+sha;rollback='spdnote:rollback-'+old['Id'][7:19];
-    run('docker','build','--label','org.opencontainers.image.revision='+sha,'--label','org.opencontainers.image.version=0.9.5-beta','-t',new,'.',capture=False)
+    run('docker','build','--label','org.opencontainers.image.revision='+sha,'--label','org.opencontainers.image.version=0.9.5-beta.1','-t',new,'.',capture=False)
     require(inspect(new)['Config']['Labels'].get('org.opencontainers.image.revision')==sha,'Image SHA mismatch');run('docker','tag',old['Image'],rollback)
     require(inspect(old_name)['Id']==old['Id'] and signature(inspect(old_name))==before,'Live container changed; no deployment')
     backupdir=state/('backup-'+time.strftime('%Y%m%d-%H%M%S'));backupdir.mkdir(mode=0o700);prior=override.read_bytes() if override.exists() else None
@@ -233,7 +233,7 @@ def main():
                     f=tar.extractfile(m); require(f and f.read(16)==b'SQLite format 3\x00','Backup SQLite header invalid');found=True
             require(found,'Backup misses SQLite')
         (backupdir/'data.tar.partial').replace(backupdir/'data.tar');(backupdir/'image-id.txt').write_text(old['Image'])
-        recreated=True;up(new);current=inspect('spdnote');require(signature(current)==target,'Live settings differ after recreate');require(current['Image']==inspect(new)['Id'] and current['State']['Health']['Status']=='healthy','Image or health mismatch');print('SPDnote 0.9.5-beta ready for local acceptance; SHA '+sha+'; backup: '+str(backupdir))
+        recreated=True;up(new);current=inspect('spdnote');require(signature(current)==target,'Live settings differ after recreate');require(current['Image']==inspect(new)['Id'] and current['State']['Health']['Status']=='healthy','Image or health mismatch');print('SPDnote 0.9.5-beta.1 ready for local acceptance; SHA '+sha+'; backup: '+str(backupdir))
     except Exception:
         if recreated:
             # Never start an older binary against migrated data, or overwrite potential post-upgrade writes.

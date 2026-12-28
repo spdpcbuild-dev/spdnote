@@ -433,3 +433,18 @@ body{background:#101A28}
  #spd-app .brand-links a img{width:14px;height:14px}
  #spd-app .sidebar,#spd-app .pages{overscroll-behavior:contain}
 }
+
+/* Independent account preferences: search -> language -> theme -> user. */
+#spd-app .header-preferences{display:flex;align-items:center;gap:6px;flex-shrink:0}
+#spd-app .header-preference{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:5px 8px;white-space:nowrap;color:var(--text);border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+#spd-app .header-preference:hover,#spd-app .header-preference:focus-visible{background:var(--selected)}
+#spd-app .header-preference svg{width:16px;height:16px;flex-shrink:0}
+#spd-app .header-preference span{font-size:12px}
+#spd-app[data-layout=phone] .header-preference span{display:none}
+#spd-app[data-layout=phone] .header-preference{width:38px;min-width:38px;min-height:40px;padding:0;justify-content:center}
+#spd-app[data-layout=phone] .top .person{margin-left:0}
+#spd-app[data-layout=phone] .header-preferences{margin-left:auto}
+@media(max-width:770px){#spd-app .header-preference span{display:none}#spd-app .header-preference{width:38px;min-width:38px;min-height:40px;padding:0;justify-content:center}}
+@media(max-width:650px){#spd-app .header-preferences{margin-left:auto;gap:4px}#spd-app .top .person{margin-left:0}}
+@media(max-width:460px){#spd-app .top .brand-wordmark{display:none}#spd-app .top{gap:4px}#spd-app .top .mobile-only{padding:0;min-width:38px;width:38px;justify-content:center}#spd-app .header-preferences{gap:3px}}
+@media(max-width:360px){#spd-app .top{padding:0 6px;gap:3px}#spd-app .top .user-menu-toggle{padding:3px;gap:2px}}

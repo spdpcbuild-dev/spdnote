@@ -152,7 +152,7 @@ def verify_saved(path,expected):
 def verify_config(image,arch,revision):
  check(image['Os']=='linux' and image['Architecture']==arch,'wrong-platform-image')
  c=image['Config'];labels=c.get('Labels') or {};env=dict(x.split('=',1) for x in c.get('Env',[]) if '=' in x)
- check(labels.get('org.opencontainers.image.revision')==revision and labels.get('org.opencontainers.image.version')=='0.9.5-beta','image-labels-version-sha-mismatch')
+ check(labels.get('org.opencontainers.image.revision')==revision and labels.get('org.opencontainers.image.version')=='0.9.5-beta.1','image-labels-version-sha-mismatch')
  check(c.get('User') not in ('','0','root','0:0',None),'image-runs-as-root');check(c.get('WorkingDir')=='/app','image-workdir-mismatch')
  check(set(c.get('Volumes') or {})=={'/data'},'unexpected-volume')
  required={'NODE_ENV':'production','DATA_DIR':'/data','PORT':'8080'};check(all(env.get(k)==v for k,v in required.items()),'required-image-environment-mismatch')

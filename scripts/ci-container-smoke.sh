@@ -11,7 +11,7 @@ docker exec "$name" tesseract --list-langs | grep -Fx pol
 docker exec "$name" tesseract --list-langs | grep -Fx eng
 docker exec "$name" pdftoppm -v
 "${CURL[@]}" -fsS "$base/" | grep -q SPDnote
-"${CURL[@]}" -fsS "$base/api/v1/bootstrap" | grep -q '0.9.5-beta'
+"${CURL[@]}" -fsS "$base/api/v1/bootstrap" | grep -q '0.9.5-beta.1'
 body='{"email":"ci@example.test","name":"CI","password":"ci-test-password-123"}'
 code=$("${CURL[@]}" -sS -o /tmp/spdnote-ci-setup.json -w '%{http_code}' -H 'Content-Type: application/json' -H 'Origin: https://untrusted.example' -d "$body" "$base/api/v1/setup"); test "$code" = 403
 code=$("${CURL[@]}" -sS -D /tmp/spdnote-ci-headers -o /tmp/spdnote-ci-setup.json -w '%{http_code}' -H 'Content-Type: application/json' -H 'Origin: https://notes.example.test' -d "$body" "$base/api/v1/setup"); test "$code" = 201; grep -i '^set-cookie:.*Secure' /tmp/spdnote-ci-headers

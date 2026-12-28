@@ -1,4 +1,6 @@
 export const labels={
+ "Język":"Language",
+ "Preferencje":"Preferences",
  "O SPDnote":"About SPDnote",
  "Nowy":"New",
  "Widok":"View",

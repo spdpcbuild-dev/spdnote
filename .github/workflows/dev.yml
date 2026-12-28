@@ -37,6 +37,7 @@ jobs:
       - run: node tests/knowledge-browser.mjs
       - run: node tests/trash-browser.mjs
       - run: node tests/about-browser.mjs
+      - run: node tests/header-browser.mjs
   container:
     needs: checks
     runs-on: ubuntu-latest

@@ -13,7 +13,7 @@ for(const el of app.querySelectorAll('*')){for(const child of el.childNodes){if(
 function applyStaticLanguage(){document.documentElement.lang=lang();for(const [el,key,pl] of staticStrings){if(key==='textContent')el.textContent=tr(pl,english(pl));else el.setAttribute(key,tr(pl,english(pl)))} }
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=n=>'<i data-lucide="'+n+'" aria-hidden="true"></i>';
-function brandLinksMarkup(version='0.9.5-beta'){
+function brandLinksMarkup(version='0.9.5-beta.1'){
  return '<nav class="brand-links"><a href="https://buymeacoffee.com/spdpc" target="_blank" rel="noopener noreferrer">'+icon('coffee')+'Buy me a coffee</a><a href="https://spdpc.pl" target="_blank" rel="noopener noreferrer">Designed by <img src="/spdpc.png" alt="SPD PC" width="16" height="16"></a><a class="footer-github" href="https://github.com/spdpcbuild-dev/spdnote" target="_blank" rel="noopener noreferrer" aria-label="'+tr('SPDnote na GitHubie','SPDnote on GitHub')+'">'+icon('github')+'<span>SPDnote v'+escape(version)+'</span></a></nav>'
 }
 const icons=()=>window.lucide?.createIcons();
@@ -39,7 +39,7 @@ function setUserMenu(open,restoreFocus=false){
  $('#user-menu').hidden=!open;$('#user-menu-toggle').setAttribute('aria-expanded',String(open));
  if(restoreFocus)$('#user-menu-toggle').focus();
 }
-function activate(user,csrf){state.user=user;state.csrf=csrf;preferredLocale=user.locale||preferredLocale;try{localStorage.setItem('spdnote-locale',preferredLocale)}catch{}applyStaticLanguage();root.dataset.theme=user.theme||'dark';renderUserMenu();setUserMenu(false);$('#auth').hidden=true;app.hidden=false;$('#version').textContent='0.9.5-beta';$('#brand-version').textContent='SPDnote v0.9.5-beta';icons()}
+function activate(user,csrf,version='0.9.5-beta.1'){state.user=user;state.csrf=csrf;preferredLocale=user.locale||preferredLocale;try{localStorage.setItem('spdnote-locale',preferredLocale)}catch{}applyStaticLanguage();root.dataset.theme=user.theme||'dark';renderUserMenu();setUserMenu(false);$('#auth').hidden=true;app.hidden=false;$('#version').textContent=version;$('#brand-version').textContent='SPDnote v'+version;icons()}
 let modalSubmit=null;
 function modal(title,html,submit){$('#modal-title').textContent=title;$('#modal-body').innerHTML=html;$('#modal-error').textContent='';$('#modal').classList.add('open');modalSubmit=submit;icons();($('#modal-body').querySelector('input:not([type=hidden]),select,button')||$('#modal .dialog-title button'))?.focus()}
 function closeModal(){if(!$('#modal').classList.contains('open'))return;$('#modal').classList.remove('open');modalSubmit=null;$('#modal-body').innerHTML=''}
@@ -83,13 +83,13 @@ function authScreen(boot,invite,invitation=null,authFailure=''){
  (creating?tr("<p class=\"auth-hint\" id=\"auth-password-hint\">Minimum 10 znaków.</p><label class=\"auth-field\" for=\"auth-confirm\"><span>Powtórz hasło</span><input id=\"auth-confirm\" name=\"confirm\" type=\"password\" autocomplete=\"new-password\" maxlength=\"256\" required placeholder=\"Wprowadź hasło ponownie\"></label>","<p class=\"auth-hint\" id=\"auth-password-hint\">At least 10 characters.</p><label class=\"auth-field\" for=\"auth-confirm\"><span>Repeat password</span><input id=\"auth-confirm\" name=\"confirm\" type=\"password\" autocomplete=\"new-password\" maxlength=\"256\" required placeholder=\"Enter password again\"></label>"):'')+
  '<p class="error auth-error" id="auth-error" role="alert" hidden></p><button class="primary auth-submit" type="submit">'+submit+'</button></form>'+
  '<p class="auth-help">'+(setup?tr("To konto będzie zarządzać zaproszeniami do SPDnote.","This account manages SPDnote invitations."):register?tr("Masz już konto? <a href=\"/\">Zaloguj się</a>.","Masz już konto? <a href=\"/\">Sign in</a>."):tr("Nie masz konta? Poproś administratora o link z zaproszeniem.","No account? Ask your administrator for an invitation."))+'</p></section></div>'+
- '<footer class="auth-footer"><span class="auth-status"><i aria-hidden="true"></i>'+tr('Połączono z serwerem','Connected to server')+'</span>'+brandLinksMarkup(boot.version||'0.9.5-beta')+'<span>Self-hosted</span></footer></div>';
+ '<footer class="auth-footer"><span class="auth-status"><i aria-hidden="true"></i>'+tr('Połączono z serwerem','Connected to server')+'</span>'+brandLinksMarkup(boot.version||'0.9.5-beta.1')+'<span>Self-hosted</span></footer></div>';
  const languageBtn=document.createElement('button');languageBtn.type='button';languageBtn.textContent=lang()==='pl'?'EN':'PL';languageBtn.className='auth-theme';languageBtn.onclick=()=>{preferredLocale=preferredLocale==='pl'?'en':'pl';try{localStorage.setItem('spdnote-locale',preferredLocale)}catch{}document.documentElement.lang=preferredLocale;authScreen(boot,invite,invitation,authFailure)};$('#auth-theme').before(languageBtn);const themeBtn=$('#auth-theme'),updateTheme=()=>{const light=root.dataset.theme==='light';themeBtn.innerHTML=icon(light?'moon':'sun')+(light?tr("Ciemny","Dark"):tr("Jasny","Light"));themeBtn.setAttribute('aria-label',light?tr("Włącz ciemny motyw","Enable dark theme"):tr("Włącz jasny motyw","Enable light theme"));icons()};updateTheme();
  themeBtn.onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('spdnote-auth-theme',root.dataset.theme)}catch{}updateTheme()};
  const password=$('#auth-password'),toggle=$('#auth-password-toggle');
  toggle.onclick=()=>{const visible=password.type==='password';password.type=visible?'text':'password';toggle.textContent=visible?tr("Ukryj","Hide"):tr("Pokaż","Show");toggle.setAttribute('aria-pressed',String(visible))};
  const error=$('#auth-error'),showError=message=>{error.textContent=message;error.hidden=!message};if(authFailure)showError(authFailure);
- a.querySelector('form').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button[type=submit]');const data=Object.fromEntries(new FormData(e.target));showError('');if(creating&&data.password!==data.confirm){showError(tr("Hasła muszą być identyczne.","Passwords must match."));$('#auth-confirm').focus();return}delete data.confirm;if(register)data.invite=invite;btn.disabled=true;btn.textContent=creating?tr("Tworzenie konta…","Creating account…"):tr("Logowanie…","Signing in…");try{const v=await api('/'+mode,'POST',data);if(invite)history.replaceState(null,'','/');activate(v.user,v.csrf);await loadTree();if(location.hash==='#capture'){history.replaceState(null,'','/');await knowledge.quickCapture()}}catch(e){showError(msg(e))}finally{btn.disabled=false;btn.textContent=submit}};
+ a.querySelector('form').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button[type=submit]');const data=Object.fromEntries(new FormData(e.target));showError('');if(creating&&data.password!==data.confirm){showError(tr("Hasła muszą być identyczne.","Passwords must match."));$('#auth-confirm').focus();return}delete data.confirm;if(register)data.invite=invite;btn.disabled=true;btn.textContent=creating?tr("Tworzenie konta…","Creating account…"):tr("Logowanie…","Signing in…");try{const v=await api('/'+mode,'POST',data);if(invite)history.replaceState(null,'','/');activate(v.user,v.csrf,boot.version);await loadTree();if(location.hash==='#capture'){history.replaceState(null,'','/');await knowledge.quickCapture()}}catch(e){showError(msg(e))}finally{btn.disabled=false;btn.textContent=submit}};
 }
 async function resetPasswordScreen(token){
  const invitation=await api('/password-reset/resolve','POST',{token});
@@ -103,7 +103,7 @@ async function boot(){
   try{const boot=await api('/bootstrap');if(boot.setup)return authScreen(boot,null);const invitation=await api('/invites/resolve','POST',{token:invite});return authScreen(boot,invite,invitation)}
   catch(e){history.replaceState(null,'','/');try{return authScreen(await api('/bootstrap'),null,null,msg(e))}catch{root.textContent=tr("Serwer SPDnote niedostępny.","SPDnote server unavailable.");return}}
  }
- try{const me=await api('/me');activate(me.user,me.csrf);if(history.state?.spdnoteHome&&location.pathname==='/'){await refreshTreeOnly();showHome();if(location.hash==='#capture'){history.replaceState(null,'','/');await knowledge.quickCapture()}return}await loadTree();const m=location.pathname.match(/\/pages\/([^/]+)$/);if(m)await findPage(m[1]);if(location.hash==='#capture'){history.replaceState(null,'','/');await knowledge.quickCapture()}}catch(e){try{authScreen(await api('/bootstrap'),null)}catch{root.textContent=tr("Serwer SPDnote niedostępny.","SPDnote server unavailable.")}}
+ try{const me=await api('/me');activate(me.user,me.csrf,me.version);if(history.state?.spdnoteHome&&location.pathname==='/'){await refreshTreeOnly();showHome();if(location.hash==='#capture'){history.replaceState(null,'','/');await knowledge.quickCapture()}return}await loadTree();const m=location.pathname.match(/\/pages\/([^/]+)$/);if(m)await findPage(m[1]);if(location.hash==='#capture'){history.replaceState(null,'','/');await knowledge.quickCapture()}}catch(e){try{authScreen(await api('/bootstrap'),null)}catch{root.textContent=tr("Serwer SPDnote niedostępny.","SPDnote server unavailable.")}}
 }
 function orderedRows(rows){const out=[],seen=new Set();function visit(parent){for(const x of rows.filter(r=>(r.parentId||null)===parent)){if(seen.has(x.id))continue;seen.add(x.id);out.push(x);visit(x.id)}}visit(null);return [...out,...rows.filter(x=>!seen.has(x.id))]}
 function depthOf(row,rows){let depth=0,seen=new Set();while(row?.parentId&&depth<8&&!seen.has(row.parentId)){seen.add(row.parentId);row=rows.find(x=>x.id===row.parentId);depth++}return depth}
@@ -392,6 +392,22 @@ async function aboutDialog(){
  button.onclick=async()=>{button.disabled=true;stateEl.textContent=tr('Sprawdzanie…','Checking…');linkEl.replaceChildren();try{render(await api('/about/updates','POST',{}))}catch(e){if(stateEl.isConnected)stateEl.textContent=msg(e)}finally{button.disabled=false}};
  $('#about-copy').onclick=async()=>{const value='SPDnote\n'+rows.map(([k,v])=>k+': '+v).join('\n');let copied=false;try{await navigator.clipboard.writeText(value);copied=true}catch{const area=document.createElement('textarea');area.value=value;$('#modal-body').append(area);area.select();copied=document.execCommand('copy');area.remove()}status(copied?tr('Informacje skopiowane','Information copied'):tr('Kopiowanie niedostępne','Copy unavailable'),!copied)};
 }
+async function preferenceDialog(key){
+ if(!await flush())return;
+ const locale=key==='locale',title=locale?tr('Język','Language'):tr('Motyw','Theme');
+ const choices=locale?[['pl',tr('Polski','Polish')],['en',tr('Angielski','English')]]:[['dark',tr('Ciemny','Dark')],['light',tr('Jasny','Light')]];
+ choices.sort((a,b)=>a[1].localeCompare(b[1],lang()==='pl'?'pl-PL':'en-US'));
+ const options=choices.map(([value,label])=>'<option value="'+value+'" '+(state.user[key]===value?'selected':'')+'>'+escape(label)+'</option>').join('');
+ modal(title,form('<label class="field">'+title+'<select name="'+key+'">'+options+'</select></label>',tr('Zapisz','Save')),async v=>{
+  if(!await flush())return;
+  const settings={theme:state.user.theme,locale:state.user.locale,[key]:v[key]};
+  const r=await api('/me','PATCH',settings);state.user=r.user;root.dataset.theme=state.user.theme;
+  preferredLocale=state.user.locale;try{localStorage.setItem('spdnote-locale',preferredLocale)}catch{}
+  closeModal();renderUserMenu();applyStaticLanguage();renderNav();renderPage();
+  status(tr('Ustawienia zapisane','Settings saved'));
+  $('#app .header-preferences [data-action="'+(locale?'language':'theme')+'"]').focus();
+ });
+}
 async function action(a,kind='note'){
  switch(a){
  case 'knowledge-tags':if(state.page)await knowledge.openTags();break;
@@ -433,7 +449,9 @@ async function action(a,kind='note'){
  case 'history':{if(!await flush())return;const v=await api('/pages/'+state.pid+'/versions');modal(tr("Historia wersji","Version history"),v.versions.map(x=>tr("<div class=\"member\"><span>Wersja ","<div class=\"member\"><span>Version ")+x.revision+' · '+escape(x.author)+'<br>'+escape(new Date(x.created).toLocaleString())+'</span>'+(writable()?'<button data-version="'+x.revision+tr("\">Przywróć</button>","\">Restore</button>"):'')+'</div>').join(''));break}
  case 'templates':await templatesDialog();break;
  case 'save-template':nameDialog(tr("Zapisz jako szablon","Save as template"),tr("Nazwa","Name"),async name=>{if(await flush())await api('/templates','POST',{name,pageId:state.pid});status(tr("Szablon zapisany","Template saved"))});break;
- case 'settings':modal(tr("Ustawienia","Settings"),form(tr("<label class=\"field\">Motyw<select name=\"theme\"><option value=\"dark\" ","<label class=\"field\">Theme<select name=\"theme\"><option value=\"dark\" ")+(state.user.theme==='dark'?'selected':'')+tr(">Ciemny</option><option value=\"light\" ",">Dark</option><option value=\"light\" ")+(state.user.theme==='light'?'selected':'')+tr(">Jasny</option></select></label><label class=\"field\">Język / Language<select name=\"locale\"><option value=\"pl\" ",">Light</option></select></label><label class=\"field\">Język / Language<select name=\"locale\"><option value=\"pl\" ")+(state.user.locale==='pl'?'selected':'')+'>Polski</option><option value="en" '+(state.user.locale==='en'?'selected':'')+'>English</option></select></label>',tr("Zapisz","Save"))+(currentBook()?.permission==='owner'?tr("<button data-action=\"pin-settings\">PIN notesu</button>","<button data-action=\"pin-settings\">Notebook PIN</button>"):'')+('<button type="button" data-action="trash-policy">'+tr('Automatyczne opróżnianie kosza','Automatic trash emptying')+'</button>')+('<button type="button" data-action="about">'+tr('O SPDnote','About SPDnote')+'</button>'),async v=>{if(!await flush())return;const r=await api('/me','PATCH',{theme:v.theme,locale:v.locale||state.user.locale});state.user=r.user;root.dataset.theme=state.user.theme;preferredLocale=state.user.locale;try{localStorage.setItem('spdnote-locale',preferredLocale)}catch{}closeModal();renderUserMenu();renderNav();applyStaticLanguage();renderPage()});break;
+ case 'language':await preferenceDialog('locale');break;
+ case 'theme':await preferenceDialog('theme');break;
+ case 'settings':modal(tr('Ustawienia','Settings'),'<div class="manage-grid">'+(currentBook()?.permission==='owner'?'<button type="button" data-action="pin-settings">'+icon('lock')+tr('PIN notesu','Notebook PIN')+'</button>':'')+'<button type="button" data-action="trash-policy">'+icon('trash-2')+tr('Automatyczne opróżnianie kosza','Automatic trash emptying')+'</button><button type="button" data-action="about">'+icon('info')+tr('O SPDnote','About SPDnote')+'</button></div>');break;
  case 'invite':if(state.user.admin)inviteDialog();break;
  case 'accounts':await accountsDialog();break;
  case 'profile':profileDialog();break;

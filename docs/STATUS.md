@@ -104,3 +104,6 @@ Kod helpera `archiwalny commit` — lokalne syntetyczne guardy **4/4 PASS**; arc
 
 ## 28.12.2026, 23:24 CET — menu: dalsze prace wstrzymane do jutra
 Właściciel zauważył brak ikony przy O SPDnote, chce języka i motywu jako niezależnych kontrolek pomiędzy wyszukiwaniem i panelem użytkownika (Szukaj → Język → Motyw → użytkownik), a całą korektę menu odłożył do następnego dnia. Audyt kodu: brak lokalnej definicji ikony `info` mimo deklaracji w HTML. Wymagania odnotowano w PLAN.md; nie rozpoczęto zmian kodu, nie zmieniono wersji ani nie opublikowano nowego obrazu/release. Beta i main pozostały bez zmian. Poprawiony helper i blok 23:22 obowiązują nadal, odbiór właściciela oczekuje.
+
+## Kandydat 0.9.5-beta.1 — drobna korekta nagłówka i About
+Zaimplementowano osobne kontrolki Język/Motyw w zatwierdzonej kolejności Search → Language → Theme → User, alfabetyczne opcje PL/EN, trwałość ustawień i widoczną ikonę About. Zachowano pozostałe działania menu bez reorganizacji. Lokalna regresja 20/20, guard aktualizacji 4/4, guard audytu 4/4, składnia i rzeczywisty Chromium 1440/390/320 px PASS (kolejność, brak poziomego przepełnienia, ikony, zapis po odświeżeniu). Pełny CI oraz audyt nowego obrazu AMD64/ARM64 oczekują; nie publikujemy nowego prerelease przed potwierdzeniem. Wcześniejsze wydanie pozostaje niezmienione.

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: SPDnote widget API
-  version: 0.9.5-beta
+  version: 0.9.5-beta.1
   description: >-
     Implemented read-only API for the server/web beta candidate.
     All data is filtered by current user, key scopes and allowed notebooks.
@@ -104,7 +104,7 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Status'}
-              example: {status: ok, version: 0.9.5-beta}
+              example: {status: ok, version: 0.9.5-beta.1}
         '503':
           description: Not ready
           content:

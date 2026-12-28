@@ -15,7 +15,7 @@ import {BUILTIN_TEMPLATES} from './templates.mjs';
 import {normalizeNotebookColor} from '../public/notebook-colors.js';
 
 const publicDir=fileURLToPath(new URL('../public/',import.meta.url));
-const version='0.9.5-beta';
+const version='0.9.5-beta.1';
 const scopes=['summary:read','notes:read','tasks:read','status:read'];
 const mimeTypes={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.json':'application/json; charset=utf-8','.ico':'image/x-icon','.png':'image/png','.webmanifest':'application/manifest+json; charset=utf-8'};
 const cookieName='spdnote_session';

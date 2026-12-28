@@ -1,4 +1,4 @@
-const CACHE='spdnote-shell-0.9.5-beta-v2';
+const CACHE='spdnote-shell-0.9.5-beta.1-v2';
 const ASSETS=['/','/index.html','/app.css','/app.js','/icons.js','/logo.svg','/spdpc.png','/notebook-colors.js','/collaboration.js','/portability.js','/i18n.js','/knowledge.js','/knowledge.css','/manifest.webmanifest','/offline-worker.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('spdnote-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

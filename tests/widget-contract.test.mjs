@@ -42,7 +42,7 @@ test('Widget API end-to-end: scope, notebook allowlist, PIN exclusion, ordering,
   assert.deepEqual((await get('/widget/favourites')).data.items.map(x=>[x.id,x.favourite,x.pinned]),[[pub.page,true,true]]);
   assert.equal((await get('/widget/recent?limit=51')).status,422);
   assert.deepEqual((await get('/widget/tasks')).data,{completed:0,pending:0,total:0});
-  assert.deepEqual((await get('/status')).data,{status:'ok',version:'0.9.5-beta'});
+  assert.deepEqual((await get('/status')).data,{status:'ok',version:'0.9.5-beta.1'});
   assert.equal((await call('/widget/summary')).status,401);
   assert.equal((await call('/pages/'+ignored.page,'GET',undefined,bearer(key.data.key))).status,401);
   assert.equal((await call('/widget/tasks','POST',{},bearer(key.data.key))).status,405);

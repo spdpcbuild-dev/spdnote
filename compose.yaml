@@ -1,7 +1,7 @@
 services:
   spdnote:
     build: .
-    image: ${SPDNOTE_IMAGE:-spdnote:0.9.5-beta}
+    image: ${SPDNOTE_IMAGE:-spdnote:0.9.5-beta.1}
     container_name: spdnote
     hostname: spdnote
     restart: unless-stopped

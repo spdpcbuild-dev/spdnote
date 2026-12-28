@@ -61,7 +61,7 @@ try{
  assert.deepEqual(await page.locator('.footer .brand-links a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['https://buymeacoffee.com/spdpc','https://spdpc.pl','https://github.com/spdpcbuild-dev/spdnote']);
  assert.equal(await page.locator('.footer .brand-links img').getAttribute('src'),'/spdpc.png');
  await page.waitForFunction(()=>document.querySelector('.footer .brand-links img').naturalWidth===64);
- assert.equal(await page.locator('.footer .footer-github').textContent(),'SPDnote v0.9.5-beta');
+ assert.equal(await page.locator('.footer .footer-github').textContent(),'SPDnote v0.9.5-beta.1');
  assert.equal(await page.locator('.sidebar [data-section],.sidebar [data-section-group]').count(),0,'no duplicate section navigation');
  assert.equal(await page.locator('.sidebar .notebook-tools .navitem svg').count(),4,'uniform tool icons');
  assert.equal(await page.locator('#manage-page').isVisible(),true);
@@ -88,8 +88,8 @@ try{
  await page.locator('#manage-section').click();await page.getByRole('button',{name:'Zmień nazwę',exact:true}).click();
  await page.locator('#modal-form input[name=title]').fill('Sekcja testowa');
  await page.locator('#modal-form button[type=submit]').click();await page.locator('#breadcrumb').getByText('/ Sekcja testowa').waitFor();
- await page.getByRole('button',{name:'Menu użytkownika'}).click();await page.locator('#user-menu').getByRole('button',{name:'Ustawienia',exact:true}).click();await page.locator('[name=locale]').selectOption('en');await page.locator('#modal-form button[type=submit]').click();
- await page.getByRole('button',{name:'User menu'}).click();await page.locator('#user-menu').getByRole('button',{name:'Settings',exact:true}).click();await page.locator('[name=locale]').selectOption('pl');await page.locator('#modal-form button[type=submit]').click();
+ await page.locator('.top [data-action=language]').click();assert.deepEqual(await page.locator('[name=locale] option').allTextContents(),['Angielski','Polski']);await page.locator('[name=locale]').selectOption('en');await page.locator('#modal-form button[type=submit]').click();
+ await page.locator('.top [data-action=language]').click();assert.deepEqual(await page.locator('[name=locale] option').allTextContents(),['English','Polish']);await page.locator('[name=locale]').selectOption('pl');await page.locator('#modal-form button[type=submit]').click();
  await page.getByRole('button',{name:'Menu użytkownika'}).waitFor();
  // Actual grouped and nested sections remain accessible only via the top strip.
  await page.locator('#manage-section').click();
@@ -125,7 +125,7 @@ try{
  await page.keyboard.press('Escape');assert.equal(await page.locator('#user-menu').isVisible(),false);
  await page.getByRole('button',{name:'Menu użytkownika'}).click();
  await page.locator('#user-menu').getByRole('button',{name:'Ustawienia',exact:true}).click();
- await page.locator('#modal-form select[name=theme]').waitFor();
+ await page.locator('#modal-body [data-action=trash-policy]').waitFor();assert.equal(await page.locator('#modal-body select[name=theme],#modal-body select[name=locale]').count(),0,'no duplicate preferences in settings');
  assert.equal(await page.locator('#modal-body button[data-action=accounts],#modal-body button[data-action=profile],#modal-body button[data-action=keys],#modal-body button[data-action=logout]').count(),0);
  await page.locator('#modal .dialog-title button').click();
  await page.getByRole('button',{name:'Menu użytkownika'}).click();

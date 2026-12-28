@@ -42,7 +42,7 @@ volumes:
 const source='docker compose up --build -d';
 rmSync(out,{force:true,recursive:true});mkdirSync(out,{recursive:true});
 mkdirSync(join(out,'assets'));mkdirSync(join(out,'pl'));
-for(const file of ['logo.svg','spdpc.png','demo.png']) copyFileSync(join(here,'assets',file),join(out,'assets',file));
+for(const file of ['logo.svg','spd-web-logo.webp','demo.png']) copyFileSync(join(here,'assets',file),join(out,'assets',file));
 copyFileSync(join(root,'LICENSE'),join(out,'LICENSE.txt'));
 writeFileSync(join(out,'page.css'),css);writeFileSync(join(out,'.nojekyll'),'');
 for(const lang of ['en','pl']){
@@ -72,7 +72,7 @@ for(const lang of ['en','pl']){
 <section id="manual"><h2>${enc(t.nav[2])}</h2><p class="section-lead">${enc(t.manualLead)}</p><div class="manual">${t.manual.map(card).join('')}</div></section>
 <section id="releases"><h2>${enc(t.nav[3])}</h2><article class="release"><span class="badge">v${imageTag} · ${lang==='pl'?'wersja kodu':'source version'}</span><p>${enc(t.releaseLead)}</p>${release.length?'<ul>'+release.map(s=>'<li>'+enc(s)+'</li>').join('')+'</ul>':''}<p><a href="${repo}/releases">${enc(t.releaseLink)}</a></p></article></section>
 <section id="license" class="license"><h2>${enc(t.license)}</h2><p>${enc(t.licenseLead)} <a href="${up}LICENSE.txt">GPL-3.0-only</a> · <a href="${repo}/blob/beta/NOTICE.md">NOTICE</a> · <a href="${repo}/issues">${enc(t.contact)}</a></p></section>
-</main><footer><div class="wrap footer"><a href="${coffee}">${svg.coffee}Buy me a coffee</a><a href="https://spdpc.pl">${enc(t.footer)} <img src="${up}assets/spdpc.png" width="16" height="16" alt="SPD PC"></a><a href="${repo}">${svg.github}SPDnote v${imageTag}</a></div></footer>
+</main><footer><div class="wrap footer"><a href="${coffee}">${svg.coffee}Buy me a coffee</a><a href="https://spdweb.pl">${enc(t.footer)} <img src="${up}assets/spd-web-logo.webp" width="20" height="20" alt="SPD web"></a><a href="${repo}">${svg.github}SPDnote v${imageTag}</a></div></footer>
 </body></html>`;
  writeFileSync(join(out,local,'index.html'),body);
 }

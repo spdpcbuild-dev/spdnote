@@ -64,7 +64,7 @@ jobs:
           set -euo pipefail
           for arch in amd64 arm64; do
             local="spdnote-audit:$VERSION-$arch"
-            docker buildx build --platform "linux/$arch" --load --provenance=false --sbom=false --metadata-file "/tmp/build-$arch.json" \
+            docker buildx build --platform "linux/$arch" --load --provenance=false --sbom=false \
               --label "org.opencontainers.image.source=https://github.com/spdpcbuild-dev/spdnote" \
               --label "org.opencontainers.image.revision=$SOURCE_SHA" \
               --label "org.opencontainers.image.version=$VERSION" \
@@ -73,10 +73,13 @@ jobs:
             [[ "$iid" =~ ^sha256:[0-9a-f]{64}$ ]]
             python3 source/scripts/audit-public-image.py --image "$iid" --arch "$arch" --revision "$SOURCE_SHA" --repo source
             printf '%s\n' "$iid" > "/tmp/audited-$arch"
-            config=$(jq -er '.["containerimage.config.digest"]' "/tmp/build-$arch.json")
-            built=$(jq -er '.["containerimage.digest"]' "/tmp/build-$arch.json")
-            [[ "$config" =~ ^sha256:[0-9a-f]{64}$ && "$built" =~ ^sha256:[0-9a-f]{64}$ ]]
-            echo "Audited $arch image ID=$iid config=$config manifest=$built"
+            # Hash the exact Docker-save config bytes of the audited image.
+            docker save "$iid" -o "/tmp/audited-$arch.tar"
+            python3 -c 'import hashlib,json,sys,tarfile; t=tarfile.open(sys.argv[1]); m=json.load(t.extractfile("manifest.json")); assert len(m)==1; data=t.extractfile(m[0]["Config"]).read(); print("sha256:"+hashlib.sha256(data).hexdigest())' "/tmp/audited-$arch.tar" > "/tmp/config-$arch"
+            rm "/tmp/audited-$arch.tar"
+            config=$(cat "/tmp/config-$arch")
+            [[ "$config" =~ ^sha256:[0-9a-f]{64}$ ]]
+            echo "Audited $arch image ID=$iid config=$config"
           done
       - uses: docker/login-action@v3
         with:
@@ -97,16 +100,17 @@ jobs:
             docker push "$remote" | tee "/tmp/push-$arch.log"
             manifest=$(awk '/digest: sha256:/ {for(i=1;i<NF;i++) if($i=="digest:") print $(i+1)}' "/tmp/push-$arch.log")
             [[ "$manifest" =~ ^sha256:[0-9a-f]{64}$ ]]
-            config=$(jq -er '.["containerimage.config.digest"]' "/tmp/build-$arch.json")
-            built=$(jq -er '.["containerimage.digest"]' "/tmp/build-$arch.json")
-            echo "Pushed $arch manifest=$manifest; audited build manifest=$built config=$config"
-            test "$manifest" = "$built"
+            config=$(cat "/tmp/config-$arch")
+            echo "Pushed $arch manifest=$manifest; audited config=$config"
             docker buildx imagetools inspect "$IMAGE@$manifest" --raw > "/tmp/remote-$arch.json"
             remote_config=$(jq -er '.config.digest' "/tmp/remote-$arch.json")
             echo "Registry $arch config=$remote_config"
             test "$remote_config" = "$config"
             # Retrieve by immutable digest and repeat the independent audit.
             docker pull --platform "linux/$arch" "$IMAGE@$manifest"
+            pulled=$(docker image inspect "$IMAGE@$manifest" --format '{{.Id}}')
+            echo "Audited ID=$iid, registry ID=$pulled"
+            test "$pulled" = "$iid"
             python3 source/scripts/audit-public-image.py --image "$IMAGE@$manifest" --arch "$arch" --revision "$SOURCE_SHA" --repo source
             echo "$arch=$manifest" >> "$GITHUB_OUTPUT"
           done

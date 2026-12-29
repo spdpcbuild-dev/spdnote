@@ -64,7 +64,7 @@ jobs:
           set -euo pipefail
           for arch in amd64 arm64; do
             local="spdnote-audit:$VERSION-$arch"
-            docker buildx build --platform "linux/$arch" --load --provenance=false --sbom=false \
+            docker buildx build --platform "linux/$arch" --load --provenance=false --sbom=false --metadata-file "/tmp/build-$arch.json" \
               --label "org.opencontainers.image.source=https://github.com/spdpcbuild-dev/spdnote" \
               --label "org.opencontainers.image.revision=$SOURCE_SHA" \
               --label "org.opencontainers.image.version=$VERSION" \
@@ -73,6 +73,10 @@ jobs:
             [[ "$iid" =~ ^sha256:[0-9a-f]{64}$ ]]
             python3 source/scripts/audit-public-image.py --image "$iid" --arch "$arch" --revision "$SOURCE_SHA" --repo source
             printf '%s\n' "$iid" > "/tmp/audited-$arch"
+            config=$(jq -er '.["containerimage.config.digest"]' "/tmp/build-$arch.json")
+            built=$(jq -er '.["containerimage.digest"]' "/tmp/build-$arch.json")
+            [[ "$config" =~ ^sha256:[0-9a-f]{64}$ && "$built" =~ ^sha256:[0-9a-f]{64}$ ]]
+            echo "Audited $arch image ID=$iid config=$config manifest=$built"
           done
       - uses: docker/login-action@v3
         with:
@@ -90,10 +94,20 @@ jobs:
             test "$(docker image inspect "spdnote-audit:$VERSION-$arch" --format '{{.Id}}')" = "$iid"
             remote="$IMAGE:audit-$VERSION-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$arch"
             docker tag "$iid" "$remote"
-            docker push "$remote"
-            manifest=$(docker buildx imagetools inspect "$remote" | awk '/^Digest:/ {print $2; exit}')
+            docker push "$remote" | tee "/tmp/push-$arch.log"
+            manifest=$(awk '/digest: sha256:/ {for(i=1;i<NF;i++) if($i=="digest:") print $(i+1)}' "/tmp/push-$arch.log")
             [[ "$manifest" =~ ^sha256:[0-9a-f]{64}$ ]]
-            docker buildx imagetools inspect "$IMAGE@$manifest" --raw | jq -e --arg iid "$iid" '.config.digest==$iid' >/dev/null
+            config=$(jq -er '.["containerimage.config.digest"]' "/tmp/build-$arch.json")
+            built=$(jq -er '.["containerimage.digest"]' "/tmp/build-$arch.json")
+            echo "Pushed $arch manifest=$manifest; audited build manifest=$built config=$config"
+            test "$manifest" = "$built"
+            docker buildx imagetools inspect "$IMAGE@$manifest" --raw > "/tmp/remote-$arch.json"
+            remote_config=$(jq -er '.config.digest' "/tmp/remote-$arch.json")
+            echo "Registry $arch config=$remote_config"
+            test "$remote_config" = "$config"
+            # Retrieve by immutable digest and repeat the independent audit.
+            docker pull --platform "linux/$arch" "$IMAGE@$manifest"
+            python3 source/scripts/audit-public-image.py --image "$IMAGE@$manifest" --arch "$arch" --revision "$SOURCE_SHA" --repo source
             echo "$arch=$manifest" >> "$GITHUB_OUTPUT"
           done
       - name: Assemble immutable audited multiarch beta.1 manifest
@@ -107,7 +121,9 @@ jobs:
           [[ "$AMD" =~ ^sha256:[0-9a-f]{64}$ && "$ARM" =~ ^sha256:[0-9a-f]{64}$ ]]
           if docker buildx imagetools inspect "$IMAGE:$VERSION" >/dev/null 2>&1; then echo 'Image version appeared concurrently; stop'; exit 1; fi
           docker buildx imagetools create --tag "$IMAGE:$VERSION" "$IMAGE@$AMD" "$IMAGE@$ARM"
-          manifest=$(docker buildx imagetools inspect "$IMAGE:$VERSION" | awk '/^Digest:/ {print $2; exit}')
+          docker buildx imagetools inspect "$IMAGE:$VERSION" > /tmp/beta-manifest.txt
+          cat /tmp/beta-manifest.txt
+          manifest=$(awk '/^Digest:/ {print $2}' /tmp/beta-manifest.txt)
           [[ "$manifest" =~ ^sha256:[0-9a-f]{64}$ ]]
           docker buildx imagetools inspect "$IMAGE@$manifest" --raw | jq -e --arg amd "$AMD" --arg arm "$ARM" '(.manifests|length)==2 and any(.manifests[]; .platform.os=="linux" and .platform.architecture=="amd64" and .digest==$amd) and any(.manifests[]; .platform.os=="linux" and .platform.architecture=="arm64" and .digest==$arm)' >/dev/null
           echo "digest=$manifest" >> "$GITHUB_OUTPUT"

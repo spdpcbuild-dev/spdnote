@@ -8,7 +8,7 @@ Współdzielony notatnik self-hosted dla homelabu, domowników i własnych proje
 
 [Strona projektu (po publikacji)](https://spdpcbuild-dev.github.io/spdnote/) · [Wydania](https://github.com/spdpcbuild-dev/spdnote/releases) · [Obrazy kontenerowe](https://github.com/spdpcbuild-dev/spdnote/pkgs/container/spdnote)
 
-![SPDnote z fikcyjnymi danymi demonstracyjnymi](website/assets/demo.png)
+![SPDnote z fikcyjnymi danymi demonstracyjnymi](website/assets/demo-en.png)
 
 > **0.9.5-beta:** wydanie testowe. Zachowaj kopię danych; nie jest to wersja produkcyjna.
 

@@ -8,7 +8,7 @@ A self-hosted collaborative notebook for your homelab, household and personal pr
 
 [Project page (after publication)](https://spdpcbuild-dev.github.io/spdnote/) · [Releases](https://github.com/spdpcbuild-dev/spdnote/releases) · [Container packages](https://github.com/spdpcbuild-dev/spdnote/pkgs/container/spdnote)
 
-![SPDnote workspace with fictional example data](website/assets/demo.png)
+![SPDnote workspace with fictional example data](website/assets/demo-en.png)
 
 > **0.9.5-beta:** test release. Keep a backup of your notes. No production release is implied.
 

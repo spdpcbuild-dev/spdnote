@@ -14,3 +14,9 @@ Każdy przekazany blok zapisz także w głównym pliku `bloki.md`: data i godzin
 Na koniec etapu każdej wersji (DEV, beta, RC) aktualizuj główny `lista_odbiorowa.md` z wersją, dokładnym SHA, potwierdzonym CI, scenariuszami i oczekiwanymi rezultatami oraz stanem odbioru właściciela; przekaż również w czacie. Usuń nieudane polecenia z `bloki.md` (przyczynę odnotuj w STATUS), nie pozostawiaj instrukcji do przypadkowego uruchomienia.
 
 Wspólna stopka aplikacji: wzorzec SPDpage AppVersion, ikona kawy + Buy me a coffee, Designed by + oryginalna miniatura SPDPC 16×16, ikona GitHub + nazwa i rzeczywista wersja danej aplikacji oraz jej repo. Nie zmieniać zatwierdzonej wizualizacji bez zgody.
+
+## Documentation and website language standard / Standard językowy dokumentacji i stron
+
+Follow the mandatory [Documentation and website language standard](DOCUMENTATION_STANDARD.md).
+
+Stosuj obowiązkowo [Standard językowy dokumentacji i stron](DOCUMENTATION_STANDARD.md).

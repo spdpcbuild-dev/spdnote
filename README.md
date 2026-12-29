@@ -6,11 +6,11 @@
 
 A self-hosted collaborative notebook for your homelab, household and personal projects. Your notes. Your server.
 
-[Project page (after publication)](https://spdpcbuild-dev.github.io/spdnote/) · [Releases](https://github.com/spdpcbuild-dev/spdnote/releases) · [Container packages](https://github.com/spdpcbuild-dev/spdnote/pkgs/container/spdnote)
+[Project page](https://spdpcbuild-dev.github.io/spdnote/) · [Releases](https://github.com/spdpcbuild-dev/spdnote/releases) · [Container packages](https://github.com/spdpcbuild-dev/spdnote/pkgs/container/spdnote)
 
 ![SPDnote workspace with fictional example data](website/assets/demo-en.png)
 
-> **0.9.5-beta:** test release. Keep a backup of your notes. No production release is implied.
+> **0.9.5-beta.1:** test release. Keep a backup of your notes. No production release is implied.
 
 ## Features
 - Classic notebook layout: colored notebooks, sections, groups and pages; direct rich-text editing.
@@ -23,12 +23,12 @@ A self-hosted collaborative notebook for your homelab, household and personal pr
 
 ## Install
 
-Docker and Compose on a 64-bit AMD64 or ARM64 host. Use the beta image after the corresponding release is available:
+Docker and Compose on a 64-bit AMD64 or ARM64 host. Use the [audited beta image](https://github.com/spdpcbuild-dev/spdnote/releases/tag/v0.9.5-beta.1):
 
 ```yaml
 services:
   spdnote:
-    image: ghcr.io/spdpcbuild-dev/spdnote:0.9.5-beta
+    image: ghcr.io/spdpcbuild-dev/spdnote:0.9.5-beta.1
     container_name: spdnote
     restart: unless-stopped
     ports:

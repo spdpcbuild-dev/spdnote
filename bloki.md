@@ -40,3 +40,22 @@ Kod [`6b30acc9f85cd2c509f2ac3ef4d86b4f1d519c0d`](https://github.com/spdpcbuild-d
 ```
 
 Audyt i publikacja obrazu [52403641603](https://github.com/spdpcbuild-dev/spdnote/actions/runs/52403641603): obie architektury **audyt PASS** przed jakimkolwiek push (28 zgodnych plików aplikacji/licencji, 13 warstw, pusty /data, brak wykrytych prywatnych danych w zakresie audytu). Publikacja zatrzymana przez GHCR `403 Forbidden` przy HEAD blob; nowy manifest i prerelease niepowstałe. Oczekuje uprawnienie Actions do zapisu pakietu i ponowna publikacja. Lokalny blok nie wymaga GHCR.
+
+
+## 29.12.2026 08:38 CET — Audited beta.1 published / Opublikowana beta.1 po audycie
+
+**EN:** The owner granted the new repository Admin access to the package and changed its visibility at 08:30 CET. [Publication CI](https://github.com/spdpcbuild-dev/spdnote/actions/runs/52474223208) succeeded. AMD64 and ARM64 were each audited locally before upload and again after retrieval by immutable manifest: 28 exact application/license files, 13 layers, empty /data and safe config. Registry config SHA-256 and image IDs matched the independently audited artifacts. Prior retries stopped at the registry verification/metadata steps; the successful run validates the Docker-save config bytes and the pulled artifacts. [Prerelease v0.9.5-beta.1](https://github.com/spdpcbuild-dev/spdnote/releases/tag/v0.9.5-beta.1) points to tested source `6b30acc9f85cd2c509f2ac3ef4d86b4f1d519c0d`. Multiarch manifest `sha256:113c22883af66973bfaba718d978af652d00e44e490c0bf1ab1fc87533e948c8`. The owner's existing local beta.1 installation was confirmed at 00:05 CET; no additional local deployment is needed merely for publication. Anonymous pull has not been independently tested. Production/main and latest were not promoted.
+
+**PL:** Właściciel o 08:30 CET nadał nowemu repo Admin do pakietu i zmienił jego widoczność. [CI publikacji](https://github.com/spdpcbuild-dev/spdnote/actions/runs/52474223208) zakończył się sukcesem. Obie architektury AMD64/ARM64 sprawdzono przed wysłaniem i ponownie po pobraniu po niezmiennym manifeście: 28 zgodnych plików aplikacji/licencji, 13 warstw, pusty /data, bezpieczna konfiguracja. SHA-256 konfiguracji i ID obrazów z rejestru zgodne z audytowanymi artefaktami. Wcześniejsze próby zatrzymały się na weryfikacji rejestru/metadanych; udana próba sprawdza rzeczywiste bajty konfiguracji z Docker save i pobrane artefakty. [Prerelease v0.9.5-beta.1](https://github.com/spdpcbuild-dev/spdnote/releases/tag/v0.9.5-beta.1) wskazuje przetestowany kod `6b30acc9f85cd2c509f2ac3ef4d86b4f1d519c0d`. Manifest obu architektur `sha256:113c22883af66973bfaba718d978af652d00e44e490c0bf1ab1fc87533e948c8`. Lokalna beta.1 potwierdzona o 00:05 CET; sama publikacja nie wymaga kolejnej aktualizacji u właściciela. Nie wykonano niezależnej próby pobrania anonimowego. Main i latest nie awansowały.
+
+**Download only / Tylko pobranie (29.12.2026 08:38 CET):** Does not recreate an existing container / Nie odtwarza istniejącego kontenera.
+
+```bash
+docker pull ghcr.io/spdpcbuild-dev/spdnote:0.9.5-beta.1
+```
+
+**Exact artifact / Dokładny artefakt:**
+
+```bash
+docker pull ghcr.io/spdpcbuild-dev/spdnote@sha256:113c22883af66973bfaba718d978af652d00e44e490c0bf1ab1fc87533e948c8
+```

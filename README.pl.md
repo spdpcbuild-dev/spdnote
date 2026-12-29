@@ -6,11 +6,11 @@
 
 Współdzielony notatnik self-hosted dla homelabu, domowników i własnych projektów. Twoje notatki. Twój serwer.
 
-[Strona projektu (po publikacji)](https://spdpcbuild-dev.github.io/spdnote/) · [Wydania](https://github.com/spdpcbuild-dev/spdnote/releases) · [Obrazy kontenerowe](https://github.com/spdpcbuild-dev/spdnote/pkgs/container/spdnote)
+[Strona projektu](https://spdpcbuild-dev.github.io/spdnote/) · [Wydania](https://github.com/spdpcbuild-dev/spdnote/releases) · [Obrazy kontenerowe](https://github.com/spdpcbuild-dev/spdnote/pkgs/container/spdnote)
 
 ![SPDnote z fikcyjnymi danymi demonstracyjnymi](website/assets/demo-en.png)
 
-> **0.9.5-beta:** wydanie testowe. Zachowaj kopię danych; nie jest to wersja produkcyjna.
+> **0.9.5-beta.1:** wydanie testowe. Zachowaj kopię danych; nie jest to wersja produkcyjna.
 
 ## Funkcje
 - Klasyczny układ: kolorowe notesy, sekcje, grupy i strony, bezpośrednia edycja formatowanego tekstu.
@@ -27,7 +27,7 @@ Docker i Compose na AMD64 lub ARM64. Po udostępnieniu obrazu beta użyj pliku `
 ```yaml
 services:
   spdnote:
-    image: ghcr.io/spdpcbuild-dev/spdnote:0.9.5-beta
+    image: ghcr.io/spdpcbuild-dev/spdnote:0.9.5-beta.1
     container_name: spdnote
     restart: unless-stopped
     ports:

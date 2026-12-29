@@ -28,3 +28,16 @@ Kod `archiwalny commit`, archiwalny zapis (repozytorium prywatne), archiwalny za
 - [ ] Po świadomej decyzji o historii i widoczności sprawdź README PL/EN oraz stronę produktu, pobranie obrazu i świeżą instalację na odrębnej instancji.
 
 **29.12.2026, 00:05 CET:** [x] Właściciel potwierdził uruchomienie poprawionego 0.9.5-beta.1 po lokalnej aktualizacji. Pozostałe kroki odbioru nie są automatycznie zaznaczone jako zaliczone. Publiczny obraz GHCR jeszcze oczekuje na uprawnienia pakietu.
+
+
+## 29.12.2026 08:38 CET — Public prerelease / Publiczny prerelease
+
+**EN:**
+- [x] [CI](https://github.com/spdpcbuild-dev/spdnote/actions/runs/52474223208): both architectures independently audited before and after upload; exact config and image digest verification.
+- [x] [Release](https://github.com/spdpcbuild-dev/spdnote/releases/tag/v0.9.5-beta.1) verified, exact source and immutable multiarch manifest `sha256:113c22883af66973bfaba718d978af652d00e44e490c0bf1ab1fc87533e948c8`.
+- [ ] Independent anonymous pull and fresh installation; full functional acceptance remains open. No production promotion.
+
+**PL:**
+- [x] [CI](https://github.com/spdpcbuild-dev/spdnote/actions/runs/52474223208): niezależny audyt obu architektur przed i po wysłaniu, kontrola konfiguracji i digestu obrazu.
+- [x] [Release](https://github.com/spdpcbuild-dev/spdnote/releases/tag/v0.9.5-beta.1) zweryfikowany, dokładny kod i niezmienny manifest `sha256:113c22883af66973bfaba718d978af652d00e44e490c0bf1ab1fc87533e948c8`.
+- [ ] Niezależne anonimowe pobranie i świeża instalacja; pełny odbiór funkcjonalny oczekuje. Brak awansu na produkcję.

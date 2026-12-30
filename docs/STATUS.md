@@ -129,3 +129,10 @@ Na polecenie właściciela dodano Google Analytics 4 do strony projektu (commit 
 
 ## 30.12.2026, 12:36 CET — Google Search Console
 Na polecenie właściciela dodano do angielskiej strony głównej publiczny tag weryfikacyjny Google Search Console (`verification` w `website/build.mjs`; nie usuwać, bo wygaśnie własność). Zmiana tylko strony projektu, bez przebudowy aplikacji. Generator i check PASS.
+
+
+## 2026-12-30 — Public website / Strona produktowa
+
+EN: Website-only change: interactive Compose generator on dev, with validation, copy, download and local-only inputs. Application version, image and releases unchanged. Promotion to beta requires a passing website check and browser test.
+
+PL: Zmiana wyłącznie strony: interaktywny generator Compose na dev z walidacją, kopiowaniem, pobieraniem i lokalnym przetwarzaniem danych. Wersja aplikacji, obraz i wydania pozostają bez zmian. Promocja do beta wymaga zaliczonych testów strony i przeglądarki.

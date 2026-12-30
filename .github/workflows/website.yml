@@ -29,7 +29,9 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
         with:
           node-version: 24
-      - run: node website/build.mjs && node website/check.mjs
+      - run: node website/build.mjs && node website/check.mjs && node --test website/compose.test.mjs
+      - run: npm install --prefix website --no-save --package-lock=false --ignore-scripts playwright-core@1.57.0
+      - run: node website/browser-check.mjs
 
   # No public artifact, Pages API call or deployment while repository is private.
   # The beta branch is the release source.

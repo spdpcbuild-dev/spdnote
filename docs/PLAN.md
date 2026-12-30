@@ -179,3 +179,10 @@ Właściciel wznowił wcześniej uzgodnioną drobną korektę; całościowa reor
 
 ### Kolejny audyt menu i tłumaczeń — 29.12.2026
 Podczas generowania rzeczywistych zrzutów witryny potwierdzono brak tłumaczenia przycisku „Powtórz checklistę” w angielskim widoku edytora. Przy kolejnej zaplanowanej całościowej korekcie menu/i18n dodać właściwą etykietę EN („Repeat checklist”), zachować działanie PL i zweryfikować pełną lokalizację obu języków w rzeczywistym Chromium. Nie poprawiać zrzutu ręcznie ani nie zmieniać funkcji bez osobnej autoryzacji.
+
+
+## 2026-12-30 — Public website / Strona produktowa
+
+EN: Add a bilingual, client-side Compose generator to the public product website, with safe local defaults and a copy/download workflow; validate configuration against the actual container. No application changes.
+
+PL: Dodać dwujęzyczny generator Compose na publicznej stronie produktowej, z bezpiecznymi ustawieniami lokalnymi, kopiowaniem i pobieraniem. Weryfikować konfigurację względem rzeczywistego kontenera. Bez zmian aplikacji.

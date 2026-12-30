@@ -54,3 +54,47 @@ if (consent) {
     consent.querySelector('button').focus();
   });
 }
+
+// Local-only Compose generator. No form value is stored or transmitted.
+const generator = document.querySelector('[data-compose]');
+if (generator) {
+  const form = generator.querySelector('form');
+  const result = generator.querySelector('.compose-result');
+  const output = generator.querySelector('textarea');
+  const status = generator.querySelector('[data-compose-status]');
+  const copyButton = generator.querySelector('[data-compose-copy]');
+  const downloadButton = generator.querySelector('[data-compose-download]');
+  function update() {
+    const isBind = form.elements.storage.value === 'bind';
+    generator.querySelector('[data-compose-path]').hidden = !isBind;
+    form.elements.path.disabled = !isBind;
+    form.elements.path.required = isBind;
+    generator.querySelector('[data-compose-warning]').hidden = form.elements.bind.value === '127.0.0.1';
+    form.elements.baseUrl.placeholder = `http://localhost:${form.elements.port.value || 8080}`;
+    for (const field of form.elements) { field.removeAttribute('aria-invalid'); field.setCustomValidity(''); }
+    status.textContent = '';
+    try {
+      if (!form.checkValidity()) throw new Error([...form.elements].find(f=>!f.validity.valid)?.name || 'port');
+      output.value = generateCompose({version:generator.dataset.version,...Object.fromEntries(new FormData(form)),path:form.elements.path.value});
+      copyButton.disabled = downloadButton.disabled = false;
+    } catch (error) {
+      const field = form.elements.namedItem(error.message);
+      if (field) { field.setAttribute('aria-invalid','true'); field.setCustomValidity(generator.dataset.invalid); }
+      output.value = '';
+      status.textContent = generator.dataset.invalid;
+      copyButton.disabled = downloadButton.disabled = true;
+    }
+  }
+  form.addEventListener('input',update);
+  form.addEventListener('change',update);
+  form.addEventListener('submit',e=>e.preventDefault());
+  copyButton.addEventListener('click',async()=>{
+    try { await navigator.clipboard.writeText(output.value); status.textContent=generator.dataset.copied; }
+    catch { output.focus();output.select();status.textContent=generator.dataset.copyFailed; }
+  });
+  downloadButton.addEventListener('click',()=>{
+    const url=URL.createObjectURL(new Blob([output.value], {type:'application/yaml;charset=utf-8'}));
+    const link=document.createElement('a'); link.href=url;link.download='compose.yaml';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  form.hidden=result.hidden=false;update();
+}

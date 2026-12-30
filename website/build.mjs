@@ -21,7 +21,7 @@ if (pkg.license!=='GPL-3.0-only') throw Error('Review public license copy before
 const enc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
 const anchors=['features','install','manual','releases'];
 const css=readFileSync(join(here,'page.css'),'utf8');
-const js=readFileSync(join(here,'page.js'),'utf8');
+const js=readFileSync(join(here,'compose.mjs'),'utf8').replace('export function generateCompose','function generateCompose')+'\n'+readFileSync(join(here,'page.js'),'utf8');
 const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,8);
 const rev=hash(css);
 const svg={
@@ -46,6 +46,17 @@ volumes:
   spdnote-data:
 `;
 const source='docker compose up --build -d';
+const composeForm=t=>{const f=t.composeForm;return `<article class="compose-generator" data-compose data-version="${enc(pkg.version)}" data-invalid="${enc(f.invalid)}" data-copied="${enc(f.copied)}" data-copy-failed="${enc(f.copyFailed)}"><h3>${enc(f.title)}</h3><p>${enc(f.intro)}</p><noscript><p>${enc(f.noJs)}</p></noscript><form hidden class="compose-fields">
+<label>${enc(f.port)}<input name="port" type="number" min="1" max="65535" step="1" value="8080" required></label>
+<label>${enc(f.bind)}<select name="bind"><option value="127.0.0.1">${enc(f.local)}</option><option value="0.0.0.0">${enc(f.lan)}</option></select></label>
+<label class="compose-wide">${enc(f.origin)}<input name="baseUrl" type="url" placeholder="http://localhost:8080" aria-describedby="compose-origin-help"><small id="compose-origin-help">${enc(f.originHelp)}</small></label>
+<label>${enc(f.timezone)}<input name="timezone" value="Europe/Warsaw" required></label>
+<label>${enc(f.upload)}<input name="upload" type="number" min="1" max="1024" step="1" value="25" required></label>
+<label class="compose-wide">${enc(f.storage)}<select name="storage"><option value="volume">${enc(f.volume)}</option><option value="bind">${enc(f.directory)}</option></select></label>
+<label class="compose-wide" data-compose-path hidden>${enc(f.path)}<input name="path" placeholder="/srv/spdnote/data" disabled><small>${enc(f.pathHelp)}</small></label>
+<p class="compose-wide callout" data-compose-warning hidden>${enc(f.networkWarning)}</p>
+</form><div class="compose-result" hidden><label for="compose-output">${enc(f.output)}</label><textarea id="compose-output" rows="16" readonly spellcheck="false"></textarea><div class="actions"><button class="button primary" type="button" data-compose-copy>${enc(f.copy)}</button><button class="button" type="button" data-compose-download>${enc(f.download)}</button></div><p role="status" aria-live="polite" data-compose-status></p></div></article>`;};
+
 rmSync(out,{force:true,recursive:true});mkdirSync(out,{recursive:true});
 mkdirSync(join(out,'assets'));mkdirSync(join(out,'pl'));
 for(const file of ['logo.svg','spd-web-logo.webp','demo-en.png','demo-pl.png']) copyFileSync(join(here,'assets',file),join(out,'assets',file));
@@ -75,7 +86,7 @@ ${local?'':`<meta name="google-site-verification" content="${verification}">
 <main id="content" class="wrap">
 <section class="hero"><div class="hero-text"><span class="eyebrow">SELF-HOSTED · OPEN SOURCE · v${imageTag}</span><h1>${enc(t.hero)}</h1><p class="lead">${enc(t.intro)}</p><div class="actions"><a class="button primary" href="#install">${enc(t.main)}</a><a class="button" href="#manual">${enc(t.secondary)}</a></div></div><figure><a href="${up}assets/demo-${lang}.png"><img src="${up}assets/demo-${lang}.png" width="1280" height="770" alt="${enc(t.caption)}"></a><figcaption>${enc(t.caption)}</figcaption></figure></section>
 <section id="features"><h2>${enc(t.nav[0])}</h2><div class="features">${t.features.map(card).join('')}</div></section>
-<section id="install"><h2>${enc(t.nav[1])}</h2><p class="section-lead">${enc(t.installLead)}</p><div class="install-grid"><article><h3>${enc(t.imageTitle)}</h3><p>${enc(t.imageLead)}</p><p><a href="${packages}">${enc(t.packageLink)}</a></p>${snippet(compose)}${snippet('docker compose pull && docker compose up -d')}</article><article><h3>${enc(t.sourceTitle)}</h3><p>${enc(t.sourceLead)}</p>${snippet('git clone --branch beta '+repo+'.git\ncd spdnote\n'+source)}<p class="callout">${enc(t.config)}</p></article></div></section>
+<section id="install"><h2>${enc(t.nav[1])}</h2><p class="section-lead">${enc(t.installLead)}</p><div class="install-grid"><article><h3>${enc(t.imageTitle)}</h3><p>${enc(t.imageLead)}</p><p><a href="${packages}">${enc(t.packageLink)}</a></p>${snippet(compose)}${snippet('docker compose pull && docker compose up -d')}</article><article><h3>${enc(t.sourceTitle)}</h3><p>${enc(t.sourceLead)}</p>${snippet('git clone --branch beta '+repo+'.git\ncd spdnote\n'+source)}<p class="callout">${enc(t.config)}</p></article>${composeForm(t)}</div></section>
 <section id="manual"><h2>${enc(t.nav[2])}</h2><p class="section-lead">${enc(t.manualLead)}</p><div class="manual">${t.manual.map(card).join('')}</div></section>
 <section id="releases"><h2>${enc(t.nav[3])}</h2><article class="release"><span class="badge">v${imageTag} · ${lang==='pl'?'wersja kodu':'source version'}</span><p>${enc(t.releaseLead)}</p>${release.length?'<ul>'+release.map(s=>'<li>'+enc(s)+'</li>').join('')+'</ul>':''}<p><a href="${repo}/releases">${enc(t.releaseLink)}</a></p></article></section>
 <section id="license" class="license"><h2>${enc(t.license)}</h2><p>${enc(t.licenseLead)} <a href="${up}LICENSE.txt">GPL-3.0-only</a> · <a href="${repo}/blob/beta/NOTICE.md">NOTICE</a> · <a href="${repo}/issues">${enc(t.contact)}</a></p></section>

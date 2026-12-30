@@ -22,6 +22,7 @@ for(const lang of ['en','pl']){
  assert.ok(html.includes('https://github.com/spdpcbuild-dev/spdnote'));
  for(const anchor of ['content','features','install','manual','releases','license']) assert.ok(html.includes('id="'+anchor+'"'));
  assert.doesNotMatch(html,/<iframe|STATUS\.md|PLAN\.md|bloki\.md|\.local|192\.168\.|@gmail\.com/i);
+ assert.equal(html.includes('<meta name="google-site-verification"'),lang==='en','Search Console tag belongs to the home page');
  // One local script only; Google is contacted by it after consent, never by the HTML itself.
  assert.equal((html.match(/<script/g)||[]).length,1);
  assert.match(html,/<script src="(?:\.\.\/|\.\/)page\.js\?v=[0-9a-f]{8}" defer><\/script>/);

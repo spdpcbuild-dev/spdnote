@@ -12,6 +12,8 @@ const site='https://spdpcbuild-dev.github.io/spdnote/';
 const coffee='https://buymeacoffee.com/spdpc';
 // Public Google Analytics stream number. Left empty, the page asks for no consent and counts nothing.
 const analytics='G-SF6204B0T7';
+// Google Search Console ownership tag; public. Do not remove, or the ownership is lost.
+const verification='zElXtHDnSFXWJ-QQHRk9IWrNGwsEtZojGMdsuYsUR-I';
 const pkg=JSON.parse(readFileSync(join(root,'package.json'),'utf8'));
 const copy=JSON.parse(readFileSync(join(here,'public-content.json'),'utf8'));
 if (!/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/.test(pkg.version)) throw Error('Invalid source version');
@@ -60,7 +62,8 @@ for(const lang of ['en','pl']){
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${enc(t.title)}</title><meta name="description" content="${enc(t.description)}">
 <meta name="theme-color" content="#101a28">
-<link rel="canonical" href="${site+local}"><link rel="alternate" hreflang="en" href="${site}"><link rel="alternate" hreflang="pl" href="${site}pl/">
+${local?'':`<meta name="google-site-verification" content="${verification}">
+`}<link rel="canonical" href="${site+local}"><link rel="alternate" hreflang="en" href="${site}"><link rel="alternate" hreflang="pl" href="${site}pl/">
 <link rel="icon" href="${up}assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="${up}page.css?v=${rev}">
 </head>
 <body><a class="skip" href="#content">${enc(t.skip)}</a>

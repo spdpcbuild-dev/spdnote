@@ -6,6 +6,10 @@ Run `node website/build.mjs && node website/check.mjs` from the repository root,
 
 Workflow `Project page` builds/checks on dev. Publication refuses a private repository; the owner must make the repository public and choose Settings → Pages → Source: GitHub Actions. Publication is on dev when public, by push or explicit workflow dispatch. No source branch or actual app deployment is changed by the website workflow.
 
+## Statistics
+
+The website uses Google Analytics 4 (public stream number `analytics` in `build.mjs`). `page.js` loads nothing from Google before the visitor accepts; the answer can be changed under “Privacy settings” in the footer, and withdrawing it stops the measuring and removes the `spdnote_ga*` cookies. Leave `analytics` empty and relax the matching assertions in `check.mjs` to remove it. This concerns the project website only; the application has no telemetry.
+
 ## Refresh the demonstration screenshots
 
 The English and Polish website screenshots are captured from the actual application, using equivalent localized synthetic notebooks, an isolated disposable database, and no production data. To regenerate them, install dependencies with `npm ci`, then install `playwright@1.57.0` without modifying the lockfile (`npm install --no-save --package-lock=false playwright@1.57.0`) and Chromium (`npx playwright install chromium`), then run `node website/capture-demo.mjs`. An already installed compatible Chromium can be selected using `SPDNOTE_CHROMIUM_PATH`. The website generator and checks remain dependency-free.

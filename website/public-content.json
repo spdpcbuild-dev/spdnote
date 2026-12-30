@@ -44,7 +44,14 @@
     "license": "License",
     "licenseLead": "Free and open-source software under the GNU GPL v3 only. Read the license for its terms and warranty disclaimer.",
     "contact": "Report a problem / request a feature",
-    "footer": "Designed by"
+    "footer": "Designed by",
+    "consent": {
+      "title": "Statistics",
+      "text": "May I use Google Analytics to see which parts of this page are useful? Nothing is loaded before you agree. This concerns the project website only; the SPDnote application has no telemetry.",
+      "yes": "Accept",
+      "no": "Only necessary",
+      "again": "Privacy settings"
+    }
   },
   "pl": {
     "title": "SPDnote — Twój notatnik, Twój serwer",
@@ -85,6 +92,13 @@
     "license": "Licencja",
     "licenseLead": "Darmowe oprogramowanie open source na licencji GNU GPL wyłącznie w wersji 3. Warunki i wyłączenie gwarancji opisano w licencji.",
     "contact": "Zgłoś błąd lub propozycję",
-    "footer": "Designed by"
+    "footer": "Designed by",
+    "consent": {
+      "title": "Statystyki",
+      "text": "Czy mogę używać Google Analytics, żeby sprawdzać, które części strony są przydatne? Bez Twojej zgody nic się nie wczyta. Dotyczy to tylko strony projektu; aplikacja SPDnote nie ma telemetrii.",
+      "yes": "Akceptuję",
+      "no": "Tylko niezbędne",
+      "again": "Ustawienia prywatności"
+    }
   }
 }

@@ -3,8 +3,8 @@ const consent = document.querySelector('.consent');
 if (consent) {
   const {stream} = consent.dataset;
   const key = 'spdnote-statistics';
-  // Other SPD project pages share this host, so the cookies carry a name of their own.
-  const prefix = 'spdnote';
+  // Other SPD project pages share this host: only the visitor cookie and this stream's own one are removed.
+  const cookies = ['_ga', '_ga_' + stream.slice(2)];
   let running = false;
   const measure = () => {
     if (running) return;
@@ -16,7 +16,7 @@ if (consent) {
     });
     window.gtag('js', new Date());
     window.gtag('config', stream, {
-      cookie_prefix: prefix, allow_google_signals: false, allow_ad_personalization_signals: false
+      allow_google_signals: false, allow_ad_personalization_signals: false
     });
     const script = document.createElement('script');
     script.async = true;
@@ -26,9 +26,7 @@ if (consent) {
   // Withdrawing consent stops the measuring at once and removes this page's cookies.
   const stop = () => {
     window['ga-disable-' + stream] = true;
-    for (const cookie of document.cookie.split('; ')) {
-      const name = cookie.split('=')[0];
-      if (!name.startsWith(prefix + '_ga')) continue;
+    for (const name of cookies) {
       for (const domain of ['', '; domain=' + location.hostname, '; domain=.' + location.hostname]) {
         document.cookie = name + '=; path=/; max-age=0' + domain;
       }

@@ -8,7 +8,7 @@ Workflow `Project page` builds/checks on dev. Publication refuses a private repo
 
 ## Statistics
 
-The website uses Google Analytics 4 (public stream number `analytics` in `build.mjs`). `page.js` loads nothing from Google before the visitor accepts; the answer can be changed under “Privacy settings” in the footer, and withdrawing it stops the measuring and removes the `spdnote_ga*` cookies. Leave `analytics` empty and relax the matching assertions in `check.mjs` to remove it. This concerns the project website only; the application has no telemetry.
+The website uses Google Analytics 4 (public stream number `analytics` in `build.mjs`). `page.js` loads nothing from Google before the visitor accepts; the answer can be changed under “Privacy settings” in the footer, and withdrawing it stops the measuring and removes the `_ga` and `_ga_<stream>` cookies. Leave `analytics` empty and relax the matching assertions in `check.mjs` to remove it. This concerns the project website only; the application has no telemetry.
 
 ## Refresh the demonstration screenshots
 
